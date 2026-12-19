@@ -120,9 +120,17 @@ OCR only adds text; native text is never replaced. It is never fatal: a missing 
 undecodable image or a recognition that exceeds `PerImageTimeout` becomes a
 `ProcessingWarning`. Recognised tables come back as tables in `ExtractedDocument.Tables`.
 
-The recognizer is [PaddleOCR](https://github.com/curiosity-ai/PaddleOCR/), which brings
-SkiaSharp, and PDFium for rasterising scanned pages. Nothing is downloaded during extraction:
-point `OcrOptions.ModelDirectory` at a checkpoint you have already fetched.
+`OcrOptions.Engine` picks the recognizer:
+
+| Engine | What it is |
+|---|---|
+| `NanoOcr` (default) | [NanoOCR](https://github.com/curiosity-ai/nano-ocr), a C# port of Myna OCR: layout, tables, formulas and 26 scripts, about one to three seconds a page on a CPU. Its models come from the `NanoOCR.Models` package (add it to your application at the same version as `NanoOCR`) or from `OcrOptions.NanoOcrModelDirectory`. |
+| `PaddleOcrVL` | [PaddleOCR-VL](https://github.com/curiosity-ai/PaddleOCR/), a 0.9B vision-language model that reads handwriting and complex tables better, at tens of seconds to minutes a page. It needs its 2 GB checkpoint at `OcrOptions.ModelDirectory` or in PaddleOCR's cache. |
+| `NanoOcrWithPaddleOcrVL` | NanoOCR reads and classifies every image and sends handwriting and photographed documents to PaddleOCR-VL. NanoOCR's reading stands when PaddleOCR-VL is not installed, fails or reads nothing. |
+
+The engines bring SkiaSharp, and PDFium for rasterising scanned pages. Nothing is downloaded
+during extraction: the models come from a package you reference or a folder you point to.
+Without them, OCR adds a warning and the document is returned without it.
 
 ## More in this section
 
