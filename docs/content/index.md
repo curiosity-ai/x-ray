@@ -71,6 +71,18 @@ extracted document model is the same for every format; only the rendering differ
 | Structured element list | `OutputFormat.Structured` |
 | DocTags | `OutputFormat.DocTags` |
 
+The speaker notes of a presentation follow their slide. Each format keeps them apart from the text on
+the slide:
+
+| Format | How notes are written |
+|---|---|
+| Plain text | as paragraphs |
+| Markdown | in a comment that starts with `<!-- Speaker notes:` |
+| HTML | in `<aside class="notes">` |
+| Djot | in a `::: notes` block |
+
+`PageContent.SpeakerNotes` holds the notes of each slide by themselves.
+
 Related options:
 
 - `ExtractedDocument.PlainContent` holds the plain-text rendering alongside `Content`, at no
@@ -148,10 +160,15 @@ How a PSD or PSB becomes headings, text and metadata.
 
 ## Differences from xberg
 
-The port aims for output identical to xberg's, with documented exceptions. The two that change
-results are the optional OCR pass above, which uses a different engine from xberg's, and
-Excel number formatting: numeric cells are rendered through their number format (`3.2%`,
-`$31,200`) rather than as the raw value, controlled by `XRayOptions.ExcelNumberFormats`.
+The port aims for output identical to xberg's, with documented exceptions. These change
+results:
+
+- The optional OCR pass above uses a different engine from xberg's.
+- Numeric Excel cells are rendered through their number format (`3.2%`, `$31,200`) rather than as
+  the raw value, controlled by `XRayOptions.ExcelNumberFormats`.
+- The speaker notes of `.pptx` files are part of the text.
+- A file over one of the [limits](/content/limits) that keep what was read is extracted up to it, where xberg
+  fails.
 
 The port also adds features xberg does not have. Photoshop files are read by an extractor of
 their own, since xberg has none. The PDF reader gained annotations, embedded files and password
