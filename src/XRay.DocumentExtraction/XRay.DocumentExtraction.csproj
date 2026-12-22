@@ -25,8 +25,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <XRayContentVersion Condition="'$(XRayContentVersion)' == ''">26.12.9821</XRayContentVersion>
-    <DocumentExtractionVersion Condition="'$(DocumentExtractionVersion)' == ''">11.0.1-preview.1.26570.2</DocumentExtractionVersion>
+    <XRayContentVersion Condition="'$(XRayContentVersion)' == ''">26.12.9824</XRayContentVersion>
+    <DocumentExtractionVersion Condition="'$(DocumentExtractionVersion)' == ''">11.1.0-preview.1.26607.12</DocumentExtractionVersion>
   </PropertyGroup>
 
   <ItemGroup>
