@@ -5,7 +5,7 @@
 [![X-Ray](https://img.shields.io/nuget/v/X-Ray?label=X-Ray&color=5c2d91&logo=nuget&logoColor=white)](https://www.nuget.org/packages/X-Ray/)
 [![Docs](https://img.shields.io/badge/docs-xray.curiosity.ai-007ec6)](https://xray.curiosity.ai/)
 
-X-Ray is a family of pure C# NuGet packages for .NET 10, from Curiosity GmbH, for working with
+X-Ray is a family of pure C# NuGet packages for .NET 11, from Curiosity GmbH, for working with
 documents: extracting their content for search and LLMs, rendering them to PDF and images, and
 reading specific file types (Photoshop, Outlook email, iCalendar, CGM, PostScript/XPS, OneNote) in depth. No
 office suite or other application has to be installed. The core of each package is managed

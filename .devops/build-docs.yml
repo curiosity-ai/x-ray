@@ -34,10 +34,10 @@ steps:
 - task: NuGetToolInstaller@1
 
 - task: UseDotNet@2
-  displayName: 'Use .NET 10.0 sdk'
+  displayName: 'Use .NET 11.0 sdk'
   inputs:
     packageType: sdk
-    version: 10.x
+    version: 11.x
     installationPath: $(Agent.ToolsDirectory)/dotnet
 
 - task: CmdLine@2

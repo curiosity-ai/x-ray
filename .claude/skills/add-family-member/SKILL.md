@@ -46,7 +46,7 @@ XRay.<Name>/
   CLAUDE.md                    architecture and rules for this package
 ```
 
-The repository root's `Directory.Build.props` already sets `net10.0`, `Authors`/`Company`
+The repository root's `Directory.Build.props` already sets `net11.0`, `Authors`/`Company`
 Curiosity GmbH, `RepositoryUrl`, symbols, and `Directory.Build.targets` packs `assets/logo.png`
 for every project with `IsPackable=true`. If your folder adds its own `Directory.Build.targets`,
 import the root one from it.
@@ -99,7 +99,7 @@ Each repository has the pipeline that publishes its packages, and a new package 
 
 For a repository with no pipeline yet, copy `curiosity-ai/x-ray-content/.devops/build-x-ray-nuget.yml`:
 `windows-latest`, a PowerShell step computing CalVer `yy.M.<buildId % 65536>` into `targetVersion`,
-`UseDotNet@2` 10.x, restore/build/pack with `/p:Version=$(targetVersion)`, and one
+`UseDotNet@2` 11.x, restore/build/pack with `/p:Version=$(targetVersion)`, and one
 `NuGetCommand@2` push of `**/*.nupkg` with `publishFeedCredentials: 'nuget-curiosity-org'` (the shape
 curiosity-ai/sentence-transformers-sharp uses). Three things that failed once and are easy to repeat:
 
