@@ -34,12 +34,13 @@ pagination, slide shapes, the metafile readers and both drawing sinks check it. 
 |---|---|---|
 | `MaxPages` | 0 (unlimited) | Stop paginating at this many pages. |
 | `Timeout` | `null` | A wall-clock limit on layout. Rendering the pages is bounded by its own token. |
+| `EnforceTimeLimits` | `true` | Whether an embedded SVG, EMF or WMF drawing is cut short after ten seconds of decoding. Turn it off when a token already bounds the work; it does not affect `Timeout`. |
 | `MaxImagePixels` | 0 (unlimited) | The largest embedded picture, in pixels, that is decoded when the pages are rendered. |
 | `OversizedImages` | `Skip` | What happens to a picture over the limit: `Skip` leaves it out; `Downscale` decodes JPEG at 1/2, 1/4 or 1/8 scale and leaves out pictures whose codec cannot do that cheaply. |
 
 A header is read to learn a picture's size before any pixel is, so a poster-sized scan costs a
-header read and not a gigabyte. The limit travels with the laid-out pages, so the PDF and raster
-renderers apply it without being told. A renderer's own `MaxImagePixels` option applies as well, and
+header read and not a gigabyte. The picture and time limits travel with the laid-out pages, so the PDF and raster
+renderers apply them without being told. A renderer's own `MaxImagePixels` option applies as well, and
 the stricter limit wins.
 
 ```csharp

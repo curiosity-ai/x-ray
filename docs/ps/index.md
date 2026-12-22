@@ -86,6 +86,7 @@ X-Ray.Office renders Word, Excel and PowerPoint documents. X-Ray.PS renders Post
 
 ## License
 
-MIT, with the bundled Liberation Serif (OFL-1.1) and DjVu Dingbats (Bitstream Vera licence) fonts
-under their own terms, so the package's licence expression is `MIT AND OFL-1.1`.
+MIT. The JPEG XR decoder is ported from jxrlib (BSD-2-Clause), and the bundled Liberation Serif
+(OFL-1.1) and DjVu Dingbats (Bitstream Vera licence) fonts are under their own terms, so the package's
+licence expression is `MIT AND BSD-2-Clause AND OFL-1.1`.
 The `NOTICE` file in the package lists every third-party item, the ICC profile included.

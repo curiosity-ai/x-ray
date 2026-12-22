@@ -1,6 +1,6 @@
 # X-Ray: the family root
 
-X-Ray is a family of pure C# .NET 10 NuGet packages from Curiosity GmbH for working with
+X-Ray is a family of pure C# .NET 11 NuGet packages from Curiosity GmbH for working with
 documents: content extraction for search and LLMs, rendering to PDF and images, and in-depth
 readers for specific file types. This repository (`curiosity-ai/x-ray`) is the family's root:
 the `X-Ray` umbrella package, the documentation site, and the notes and skills shared by every
@@ -61,7 +61,7 @@ as "the MIT-licensed library it was ported from".
 
 ## Shared conventions
 
-- **Target `net10.0`**, `LangVersion latest`, nullable and implicit usings on. Zero build
+- **Target `net11.0`**, `LangVersion latest`, nullable and implicit usings on. Zero build
   warnings; fix the cause, and scope any suppression to one line or one code.
 - **Pure managed core.** A package's default code path uses no P/Invoke and no native library.
   Native dependencies (SkiaSharp, HarfBuzzSharp, PDFium) go in a separate package
@@ -87,7 +87,7 @@ as "the MIT-licensed library it was ported from".
 ## Versioning and publishing
 
 - Every package is versioned **CalVer `yy.M.<buildId % 65536>`**, computed by its repository's
-  Azure DevOps pipeline (`.devops/*.yml`, `windows-latest`, `UseDotNet@2` 10.x, one `NuGetCommand@2` glob push, no NuGetToolInstaller step),
+  Azure DevOps pipeline (`.devops/*.yml`, `windows-latest`, `UseDotNet@2` 11.x, one `NuGetCommand@2` glob push, no NuGetToolInstaller step),
   which packs and pushes to nuget.org through the **`nuget-curiosity-org`** service connection.
   x-ray-others and x-ray-office each publish all their packages from one pipeline at one version. Checked-in
   `<Version>` values (`0.1.0-alpha`) are placeholders for local builds.
@@ -121,15 +121,15 @@ ProjectReferences.
 - `IncludeBuildOutput=false` (no empty `XRay.dll`), `NU5128` suppressed (it is the warning for a
   package with dependencies and no `lib/`, which is what a metapackage is),
   `SuppressDependenciesWhenPacking=false` (the dependencies are the payload).
-- Its licence expression covers what it installs: `MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1` (no `Bitstream-Vera`: nuget.org rejects it, so the DejaVu and DjVu fonts' licence is documented in the packages instead). Update it if
+- Its licence expression covers what it installs: `MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1` (no `Bitstream-Vera`: nuget.org rejects it, so the DejaVu and DjVu fonts' licence is documented in the packages instead). Update it if
   a member with a new licence joins.
 - List a member's facade or root package (`X-Ray.Office`, which brings `X-Ray.Office.*`), plus
   optional add-ons a consumer would otherwise have to know about (`X-Ray.Psd.Skia`).
-- It also names `SkiaSharp.NativeAssets.Linux` and `HarfBuzzSharp.NativeAssets.Linux`
-  (`XRaySkiaSharpLinuxVersion`, `XRayHarfBuzzSharpLinuxVersion` in `XRay.csproj`). The `.Skia`
-  add-ons raise managed SkiaSharp above the Linux native X-Ray.Office asks for, and SkiaSharp
-  refuses an older native on first use, so without them every render fails on Linux. Keep them
-  at the highest SkiaSharp / HarfBuzzSharp any member depends on; drop them once members agree.
+- It also names `SkiaSharp.NativeAssets.Linux`, its `.NoDependencies` build and
+  `HarfBuzzSharp.NativeAssets.Linux` (`XRaySkiaSharpLinuxVersion`, `XRayHarfBuzzSharpLinuxVersion` in
+  `XRay.csproj`). Members ask for different versions of the Linux native, and SkiaSharp refuses one older
+  than its managed library on first use, so without them every render can fail on Linux. Keep them at the
+  highest SkiaSharp / HarfBuzzSharp any member depends on.
 
 **Adding a family member** is one line in `Members.props`, a row in `README.md` and
 `src/XRay/README.md`, a docs section, and (if the licence is new) the expression. The

@@ -5,7 +5,7 @@
        PackageReference, as every family member is in this repository. -->
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>XRay.DocumentExtraction</RootNamespace>
     <AssemblyName>XRay.DocumentExtraction</AssemblyName>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -25,8 +25,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <XRayContentVersion Condition="'$(XRayContentVersion)' == ''">26.10.7292</XRayContentVersion>
-    <DocumentExtractionVersion Condition="'$(DocumentExtractionVersion)' == ''">11.0.1-preview.1.26570.2</DocumentExtractionVersion>
+    <XRayContentVersion Condition="'$(XRayContentVersion)' == ''">26.12.9824</XRayContentVersion>
+    <DocumentExtractionVersion Condition="'$(DocumentExtractionVersion)' == ''">11.1.0-preview.1.26607.12</DocumentExtractionVersion>
   </PropertyGroup>
 
   <ItemGroup>

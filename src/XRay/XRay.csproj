@@ -12,7 +12,7 @@
   <Import Project="Members.props" />
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>XRay</RootNamespace>
     <AssemblyName>XRay</AssemblyName>
 
@@ -22,10 +22,10 @@
     <!-- A metapackage's expression has to cover what it installs, not what it contains (nothing).
          X-Ray.Content is MIT AND Apache-2.0 (some files derive from Apache-2.0-only Rust crates),
          X-Ray.Office is MPL-2.0 (it derives from LibreOffice), and its X-Ray.Office.Text member adds
-         OFL-1.1 and Apache-2.0 for the fonts it bundles; X-Ray.PS is MIT AND OFL-1.1 for the same
+         OFL-1.1 and Apache-2.0 for the fonts it bundles; X-Ray.PS is MIT AND BSD-2-Clause (its JPEG XR decoder) AND OFL-1.1 for the same
          reason. The Bitstream Vera licence of the DejaVu and DjVu fonts is not in any expression, because
          nuget.org accepts only OSI or FSF approved ids and rejects Bitstream-Vera; the other members, X-Ray.Ics among them, are MIT. -->
-    <PackageLicenseExpression>MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>x-ray;metapackage;document;extraction;content;office;pdf;psd;email;ics;icalendar;cgm;postscript;xps;onenote</PackageTags>
     <IsPackable>true</IsPackable>
@@ -56,24 +56,24 @@
   </ItemGroup>
 
   <!-- The Linux natives of SkiaSharp and HarfBuzzSharp, at the managed versions the family
-       resolves to. The members do not agree: X-Ray.PS.Skia, X-Ray.Psd.Skia and X-Ray.Psd.Text
-       raise managed SkiaSharp to 4.153.1 (and, through SkiaSharp.HarfBuzz, HarfBuzzSharp to
-       14.2.1.301), while X-Ray.Office and X-Ray.Content ask for the 4.150.1 / 14.2.1.1 natives.
-       SkiaSharp's own package brings its Windows and macOS natives along but not the Linux one,
-       so NuGet keeps the older Linux native, and the managed library refuses it on first use:
-       "The version of the native libSkiaSharp library (150.0) is incompatible with this version
-       of SkiaSharp", from every render, for any Linux consumer of this package. Naming the natives
-       here at the managed versions makes the graph consistent.
+       resolves to. SkiaSharp's own package brings its Windows and macOS natives along but not the
+       Linux one, and the members do not all name it: X-Ray.Office does, X-Ray.PS.Skia, X-Ray.Psd.Skia
+       and X-Ray.Psd.Text do not. When a member raises the managed version past the native another one
+       asks for, the managed library refuses the older native on first use: "The version of the native
+       libSkiaSharp library (150.0) is incompatible with this version of SkiaSharp", from every render,
+       for any Linux consumer of this package. Naming the natives here makes the graph consistent.
+       X-Ray.Content's PDF rasteriser brings the NoDependencies build of the same library at an older
+       version, and which of the two files is copied is not defined, so that one is named as well.
 
-       Keep these equal to the highest SkiaSharp and HarfBuzzSharp any member depends on, and drop
-       them once the members agree among themselves. -->
+       Keep these equal to the highest SkiaSharp and HarfBuzzSharp any member depends on. -->
   <PropertyGroup>
-    <XRaySkiaSharpLinuxVersion Condition="'$(XRaySkiaSharpLinuxVersion)' == ''">4.153.1</XRaySkiaSharpLinuxVersion>
-    <XRayHarfBuzzSharpLinuxVersion Condition="'$(XRayHarfBuzzSharpLinuxVersion)' == ''">14.2.1.301</XRayHarfBuzzSharpLinuxVersion>
+    <XRaySkiaSharpLinuxVersion Condition="'$(XRaySkiaSharpLinuxVersion)' == ''">4.159.0</XRaySkiaSharpLinuxVersion>
+    <XRayHarfBuzzSharpLinuxVersion Condition="'$(XRayHarfBuzzSharpLinuxVersion)' == ''">15.0.0.100</XRayHarfBuzzSharpLinuxVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="$(XRaySkiaSharpLinuxVersion)" PrivateAssets="none" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(XRaySkiaSharpLinuxVersion)" PrivateAssets="none" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="$(XRayHarfBuzzSharpLinuxVersion)" PrivateAssets="none" />
   </ItemGroup>
 

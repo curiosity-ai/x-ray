@@ -7,7 +7,7 @@ layout: default
 
 [!hero
     title="X-Ray"
-    subtitle="Pure C# NuGet packages for .NET 10: extract content from documents for search and LLMs, render office documents to PDF and images, and read Photoshop, email, iCalendar, CGM, PostScript/XPS and OneNote files, without installing an office suite or any other application."
+    subtitle="Pure C# NuGet packages for .NET 11: extract content from documents for search and LLMs, render office documents to PDF and images, and read Photoshop, email, iCalendar, CGM, PostScript/XPS and OneNote files, without installing an office suite or any other application."
     badge-text="X-Ray on NuGet"
     badge-link="https://www.nuget.org/packages/X-Ray/"
     cta1-text="Get started"
@@ -20,7 +20,7 @@ layout: default
 
 X-Ray is a family of .NET libraries from [Curiosity](https://curiosity.ai) for working with
 the files people actually have: Office documents, PDFs, email, Photoshop files, scans,
-PostScript, notebooks. Each package is written in managed C# and targets `net10.0`. Where a
+PostScript, notebooks. Each package is written in managed C# and targets `net11.0`. Where a
 package needs a native library (SkiaSharp for rasterising, HarfBuzz for shaping, PDFium for
 OCR), that dependency is in an optional package or an opt-in code path, so the core of each
 package runs anywhere .NET runs.
