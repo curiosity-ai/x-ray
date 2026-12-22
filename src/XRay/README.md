@@ -27,6 +27,7 @@ dotnet add package X-Ray
 | [`X-Ray.Psd.Text`](https://www.nuget.org/packages/X-Ray.Psd.Text/) | Re-renders PSD type layers from their text with SkiaSharp and HarfBuzz. |
 | [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML and Compound File Binary containers: read, create, convert, HTML preview, attachments as files. |
 | [`X-Ray.Ics`](https://www.nuget.org/packages/X-Ray.Ics/) | iCalendar and vCalendar 1.0: typed events, recurrence expansion, extraction to HTML, text and Markdown, writer. |
+| [`X-Ray.Cgm`](https://www.nuget.org/packages/X-Ray.Cgm/) | Computer Graphics Metafiles (CGM, WebCGM): conversion to SVG, text, layers and hotspots. |
 | [`X-Ray.PS`](https://www.nuget.org/packages/X-Ray.PS/) | PostScript, EPS and XPS: reading, and conversion to PDF and images. |
 | [`X-Ray.PS.Skia`](https://www.nuget.org/packages/X-Ray.PS.Skia/) | Optional SkiaSharp raster writer for X-Ray.PS. |
 | [`X-Ray.OneNote`](https://www.nuget.org/packages/X-Ray.OneNote/) | OneNote `.one` files: pages, text, images, tables, and export to PDF and HTML. |
@@ -70,8 +71,8 @@ version to move just that one.
 - `X-Ray.Content` is MIT, except a handful of files derived from Apache-2.0-only Rust crates,
   which keep that license.
 - `X-Ray.Office` is MPL-2.0, matching the LibreOffice source it is derived from.
-- `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.PS.Skia` and
-  `X-Ray.OneNote` are MIT.
+- `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`,
+  `X-Ray.PS.Skia` and `X-Ray.OneNote` are MIT.
 - `X-Ray.PS` is MIT, with the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
   and DjVu Dingbats under the Bitstream Vera licence.
 

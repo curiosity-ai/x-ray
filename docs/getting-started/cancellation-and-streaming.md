@@ -32,6 +32,7 @@ A call that completes with a token returns the same result it returns without on
 | X-Ray.Psd | `Load`, `LoadAsync`, `ExtractText`, `Render`, `RenderBands`, the encoders | PNG, JPEG, thumbnail, and bands | [Streams, cancellation and large files](/psd/streams-and-cancellation) |
 | X-Ray.Email | Every load, save, convert, render and copy | MSG, EML, HTML preview, attachments | [Streams, cancellation and limits](/email/streams-and-cancellation) |
 | X-Ray.Ics | Every load, expand, render and save | `Save`, `ToHtml`, `WriteTo` | [Writing, limits and cancellation](/ics/writing-and-limits) |
+| X-Ray.Cgm | `CgmDocument.Load`, `LoadAsync`, `ToSvg`, `WriteSvg` | SVG | [Content, limits and cancellation](/cgm/content-and-limits) |
 | X-Ray.PS | Every load and conversion | PDF, PNG and per-page images, EPS | [Limits, recovery and cancellation](/ps/limits-and-recovery) |
 | X-Ray.OneNote | `Document.Load`, `Save`, `HtmlWriter`, `NotebookToc.Load` | PDF and HTML | [Cancellation, errors and limits](/onenote/limits) |
 
@@ -85,6 +86,6 @@ patterns, the XML parser for one part and the CLR's own zlib.
 ## Limits beside cancellation
 
 A token covers a caller that loses patience. Limits cover a file that is hostile on arrival, and
-they work without a token: parse limits in X-Ray.Ics, interpreter limits in X-Ray.PS, layout limits
+they work without a token: parse limits in X-Ray.Ics and X-Ray.Cgm, interpreter limits in X-Ray.PS, layout limits
 in X-Ray.Office, bomb and recursion ceilings in X-Ray.Content, and the structural budgets in
 X-Ray.OneNote. Use both when you convert files you do not control.

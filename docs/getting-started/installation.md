@@ -45,6 +45,7 @@ dotnet add package X-Ray.Psd.Skia   # optional: SkiaSharp interop for X-Ray.Psd
 dotnet add package X-Ray.Psd.Text   # optional: re-render PSD type layers
 dotnet add package X-Ray.Email      # MSG, EML, CFB
 dotnet add package X-Ray.Ics        # iCalendar and vCalendar: events, recurrence, writing
+dotnet add package X-Ray.Cgm        # Computer Graphics Metafiles to SVG
 dotnet add package X-Ray.PS         # PostScript, EPS, XPS
 dotnet add package X-Ray.PS.Skia    # optional: SkiaSharp raster output for X-Ray.PS
 dotnet add package X-Ray.OneNote    # OneNote .one
@@ -72,6 +73,7 @@ in a C# identifier:
 | `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text` | `XRay.Psd`, `XRay.Psd.Skia`, `XRay.Psd.Text` |
 | `X-Ray.Email` | `XRay.Email` |
 | `X-Ray.Ics` | `XRay.Ics` |
+| `X-Ray.Cgm` | `XRay.Cgm` |
 | `X-Ray.PS`, `X-Ray.PS.Skia` | `XRay.PS`, `XRay.PS.Skia` |
 | `X-Ray.OneNote` | `XRay.OneNote` |
 | `X-Ray.DocumentExtraction` | `XRay.DocumentExtraction` |
@@ -88,7 +90,7 @@ The core of every package is managed code. Native code enters only here:
 | X-Ray.Psd.Text | SkiaSharp, HarfBuzzSharp | Drawing type layers from their text. |
 | X-Ray.PS.Skia | SkiaSharp | Skia raster output for PostScript, EPS and XPS pages. |
 
-`X-Ray.Psd`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.PS` and `X-Ray.OneNote` have no dependencies outside
+`X-Ray.Psd`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.PS` and `X-Ray.OneNote` have no dependencies outside
 the .NET base class library.
 
 ## Versions
@@ -103,7 +105,7 @@ prerelease suffixes; a higher version is a newer build.
 |---|---|
 | X-Ray.Content | MIT AND Apache-2.0 (a few files derive from Apache-2.0-only Rust crates) |
 | X-Ray.Office | MPL-2.0 (derived from LibreOffice) |
-| X-Ray.Psd, X-Ray.Psd.Skia, X-Ray.Psd.Text, X-Ray.Email, X-Ray.Ics, X-Ray.PS.Skia, X-Ray.OneNote | MIT |
+| X-Ray.Psd, X-Ray.Psd.Skia, X-Ray.Psd.Text, X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.PS.Skia, X-Ray.OneNote | MIT |
 | X-Ray.DocumentExtraction (not in the umbrella) | MIT AND Apache-2.0 |
 | X-Ray.PS | MIT AND OFL-1.1 (it bundles Liberation Serif under OFL-1.1 and DjVu Dingbats under the Bitstream Vera licence) |
 | X-Ray (umbrella) | MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1, covering what it installs |

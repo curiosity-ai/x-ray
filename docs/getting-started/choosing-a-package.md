@@ -16,6 +16,7 @@ order: 3
 | Show a thumbnail or preview of an office document | [X-Ray.Office](/office/) |
 | Composite a Photoshop file, export its layers, or read its type layers | [X-Ray.Psd](/psd/) |
 | Read, create or edit an Outlook message, or convert MSG to EML | [X-Ray.Email](/email/) |
+| Convert a technical illustration (CGM) to SVG, or read its text and hotspots | [X-Ray.Cgm](/cgm/) |
 | Convert PostScript, EPS or XPS to PDF or images | [X-Ray.PS](/ps/) |
 | Read OneNote pages or export them to PDF or HTML | [X-Ray.OneNote](/onenote/) |
 | Plug X-Ray.Content into code written against `DocumentExtractionClient` | [X-Ray.DocumentExtraction](/documentextraction/) |
@@ -34,6 +35,7 @@ Several formats are read by more than one package, at different depths:
 | eml, msg | Body, headers and attachment list | [X-Ray.Email](/email/): the full MAPI model, HTML preview, attachments as files, writing |
 | psd, psb | Layer tree as headings, type-layer text, metadata (read through X-Ray.Psd) | [X-Ray.Psd](/psd/): compositing, pixels, the full layer model |
 | ics (iCalendar, vCalendar 1.0) | Not read | [X-Ray.Ics](/ics/): events, recurrence, attendees, writing |
+| cgm | Text, layers and hotspots, metadata (read through X-Ray.Cgm) | [X-Ray.Cgm](/cgm/): conversion to SVG, positions of texts, structures and links |
 | ps, eps, xps | Not read | [X-Ray.PS](/ps/) |
 | one, onetoc2 | Not read | [X-Ray.OneNote](/onenote/) |
 | html, markdown, epub, csv, json, xml, archives and 70+ more | Read | (none) |
