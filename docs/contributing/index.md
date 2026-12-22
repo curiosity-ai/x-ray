@@ -20,7 +20,7 @@ This page is for people working on the X-Ray packages themselves. Each repositor
 | [curiosity-ai/test_documents](https://github.com/curiosity-ai/test_documents) | The shared fixture corpus, one folder per format | (none) |
 
 Ports keep the code they were ported from as a read-only reference inside the repository
-(`.reference/` in x-ray-content, the LibreOffice tree around `dotnet/` in x-ray-office), so a
+(`vendor/xberg/` in x-ray-content, the LibreOffice tree around `dotnet/` in x-ray-office), so a
 behaviour question can be answered from the original source.
 
 ## Shared conventions

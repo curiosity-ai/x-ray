@@ -14,7 +14,7 @@ Keep this file under 15 KB. Procedures belong in `.claude/skills/<name>/SKILL.md
 | Repository | Local clone (agent sessions) | Packages | What it is |
 |---|---|---|---|
 | `curiosity-ai/x-ray` | `/home/user/x-ray` | `X-Ray`, `X-Ray.DocumentExtraction` | This repo: umbrella package, the `Microsoft.Extensions.DocumentExtraction` provider, docs site, shared skills. |
-| `curiosity-ai/x-ray-content` | `/home/user/x-ray-content` | `X-Ray.Content` | Content extraction (text, Markdown, HTML, JSON, metadata, tables, images; 90+ formats). Native C# port of the Rust `xberg` engine; C# in `dotnet/`, Rust upstream verbatim in `.reference/`. |
+| `curiosity-ai/x-ray-content` | `/home/user/x-ray-content` | `X-Ray.Content` | Content extraction (text, Markdown, HTML, JSON, metadata, tables, images; 90+ formats). Native C# port of the Rust `xberg` engine; C# in `dotnet/`, Rust upstream verbatim in `vendor/xberg/`. |
 | `curiosity-ai/x-ray-office` | `/home/user/x-ray-office` | `X-Ray.Office`, `X-Ray.Office.*` | C# port of LibreOffice's Writer/Calc/Impress readers and layout, rendering doc/docx/xls/xlsx/ppt/pptx/odt/ods/odp/rtf to PDF and images. C# in `dotnet/`; the surrounding LibreOffice tree is reference only, never built. Formerly "Paperless". Default branch `master`. |
 | `curiosity-ai/x-ray-others` | `/home/user/x-ray-others` | `X-Ray.Psd` (+ `.Skia`, `.Text`), `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.PS` (+ `.Skia`), `X-Ray.OneNote` | Single-format packages, one top-level folder each, sharing one build skeleton. |
 | `curiosity-ai/test_documents` | `/home/user/test_documents` | none | Shared fixture corpus: fork of `xberg-io/test_documents`, one folder per format, binaries in git. |
@@ -79,7 +79,7 @@ as "the MIT-licensed library it was ported from".
   the x-ray-others packages are `MIT`. A new dependency's licence must be compatible with the
   package's.
 - **Reference sources stay pristine.** A port keeps the code it came from as read-only reference
-  (`.reference/` in x-ray-content, the LibreOffice tree in x-ray-office). Never edit or build it.
+  (`vendor/xberg/` in x-ray-content, the LibreOffice tree in x-ray-office). Never edit or build it.
 - **Tests** use xUnit (v3 with Microsoft.Testing.Platform where set up). Fixtures come from
   `curiosity-ai/test_documents` (see below); never hardcode a machine path.
 - **Commits**: short subject line describing the change; only verified, finished work.

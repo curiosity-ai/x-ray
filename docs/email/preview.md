@@ -38,18 +38,20 @@ invariant culture, LF line endings), so it can be compared in tests.
 
 | `MailHtmlOptions` | Default | Effect |
 |---|---|---|
-| `SanitizeHtml` | on | Removes `script`, `iframe`, `object`, `embed`, `applet`, `base`, meta refresh, event handler attributes, `javascript:`, `vbscript:` and `data:` URLs (other than images), CSS `expression()`, `behavior` and `@import`. |
+| `SanitizeHtml` | on | Keeps only known harmless elements, attributes and URL schemes. Scripts, event handlers, frames, objects, SVG, form controls, `javascript:`, `file:` and `data:` URLs (other than images), CSS `expression()`, `behavior` and `@import` are left out. |
 | `EmbedInlineImages` | on | `cid:` references, and an attachment's Content-Location, become `data:` URIs. |
 | `MaxInlineImageBytes` | 10 MiB | Larger images keep their `cid:` reference. |
+| `MaxTotalInlineImageBytes` | 64 MiB | Total embedded, counted once per reference. References past it are kept as written. |
 | `IncludeHeader` | on | The From, Sent, To, Cc, Bcc, Subject and Attachments block. |
 | `ListInlineAttachments` | off | List the attachments the body already shows. |
 | `LinkifyPlainText` | off | Link http, https and www addresses in a plain text body. |
 | `FullDocument` | on | Doctype, head and body. Off gives a fragment. |
 | `DateFormat`, `TimeZone`, `ShowTimeZone`, `Culture` | Outlook format, UTC, on, invariant | The Sent line. |
 
-!!! warning Sanitising is display hygiene
-The sanitiser is a deny-list for display, not a security boundary for untrusted mail. Serve the
-page from an origin that holds nothing, or in a sandboxed frame.
+!!! warning Show untrusted mail in a sandboxed frame
+The sanitiser is an allow-list, but it should not be the only defence. Show the page in a sandboxed
+frame without `allow-scripts`. Remote images are kept, so opening the page can tell the sender it was
+read; block them with a Content-Security-Policy if that matters.
 !!!
 
 ## Which body is used

@@ -63,7 +63,7 @@ requirements and which packages bring native code.
 
 ```
 curiosity-ai/x-ray             umbrella package, docs site, shared notes and skills
-curiosity-ai/x-ray-content     X-Ray.Content            (C# under dotnet/, Rust upstream in .reference/)
+curiosity-ai/x-ray-content     X-Ray.Content            (C# under dotnet/, Rust upstream in vendor/xberg/)
 curiosity-ai/x-ray-office      X-Ray.Office[.*]         (C# under dotnet/, inside a LibreOffice tree)
 curiosity-ai/x-ray-others      X-Ray.Psd[.Skia|.Text], X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.PS[.Skia], X-Ray.OneNote
 curiosity-ai/test_documents    the shared fixture corpus, a git submodule of the repositories above
