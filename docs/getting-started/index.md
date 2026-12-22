@@ -6,7 +6,7 @@ order: 1
 
 # Get started
 
-Every X-Ray package is a NuGet package targeting `net10.0`. Install the umbrella to get the
+The umbrella and `X-Ray.Content` need .NET 11; the other packages run on .NET 10 and later. Install the umbrella to get the
 whole family, or install the one member you need.
 
 ```sh

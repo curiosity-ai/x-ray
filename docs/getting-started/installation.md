@@ -10,8 +10,8 @@ order: 2
 
 | Requirement | Value |
 |---|---|
-| .NET | **.NET 10** (`net10.0`). The packages do not multi-target older frameworks. |
-| Operating system | Any that .NET 10 supports. Pure managed packages need nothing else. |
+| .NET | **.NET 11** for `X-Ray`, `X-Ray.Content` and `X-Ray.DocumentExtraction`; **.NET 10** or later for the others. The packages do not multi-target older frameworks. |
+| Operating system | Any that .NET supports. Pure managed packages need nothing else. |
 | Native libraries | Only for the packages and options listed in [Native dependencies](#native-dependencies). |
 
 ## The umbrella package

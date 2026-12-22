@@ -1,6 +1,6 @@
 # X-Ray: the family root
 
-X-Ray is a family of pure C# .NET 10 NuGet packages from Curiosity GmbH for working with
+X-Ray is a family of pure C# .NET NuGet packages from Curiosity GmbH for working with
 documents: content extraction for search and LLMs, rendering to PDF and images, and in-depth
 readers for specific file types. This repository (`curiosity-ai/x-ray`) is the family's root:
 the `X-Ray` umbrella package, the documentation site, and the notes and skills shared by every
@@ -61,7 +61,7 @@ as "the MIT-licensed library it was ported from".
 
 ## Shared conventions
 
-- **Target `net10.0`**, `LangVersion latest`, nullable and implicit usings on. Zero build
+- **Target `net11.0`** in x-ray and x-ray-content, `net10.0` in x-ray-office and x-ray-others; `LangVersion latest`, nullable and implicit usings on. Zero build
   warnings; fix the cause, and scope any suppression to one line or one code.
 - **Pure managed core.** A package's default code path uses no P/Invoke and no native library.
   Native dependencies (SkiaSharp, HarfBuzzSharp, PDFium) go in a separate package
@@ -87,7 +87,7 @@ as "the MIT-licensed library it was ported from".
 ## Versioning and publishing
 
 - Every package is versioned **CalVer `yy.M.<buildId % 65536>`**, computed by its repository's
-  Azure DevOps pipeline (`.devops/*.yml`, `windows-latest`, `UseDotNet@2` 10.x, one `NuGetCommand@2` glob push, no NuGetToolInstaller step),
+  Azure DevOps pipeline (`.devops/*.yml`, `windows-latest`, `UseDotNet@2` at the SDK the repository targets, one `NuGetCommand@2` glob push, no NuGetToolInstaller step),
   which packs and pushes to nuget.org through the **`nuget-curiosity-org`** service connection.
   x-ray-others and x-ray-office each publish all their packages from one pipeline at one version. Checked-in
   `<Version>` values (`0.1.0-alpha`) are placeholders for local builds.

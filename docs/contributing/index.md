@@ -25,7 +25,7 @@ behaviour question can be answered from the original source.
 
 ## Shared conventions
 
-- **Target** `net10.0`, nullable enabled, zero build warnings.
+- **Target** `net11.0` in x-ray and x-ray-content, `net10.0` in x-ray-office and x-ray-others; nullable enabled, zero build warnings.
 - **Package ids are hyphenated** (`X-Ray.Content`), assemblies and namespaces are not
   (`XRay.Content`).
 - **The core of a package is managed code.** A native dependency (SkiaSharp, HarfBuzzSharp,

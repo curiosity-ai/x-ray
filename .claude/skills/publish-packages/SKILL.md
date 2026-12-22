@@ -13,7 +13,7 @@ Each repository has an Azure DevOps pipeline under `.devops/` (x-ray-content:
 1. `PowerShell@2` computes `targetVersion = yy.M.<BUILD_BUILDID % 65536>` (CalVer; the modulo
    keeps the last part within a 16-bit version component) and sets it with
    `##vso[task.setvariable variable=targetVersion;]`.
-2. `UseDotNet@2` installs the .NET 10 SDK (`version: 10.x`).
+2. `UseDotNet@2` installs the SDK the repository targets (`version: 11.x` in x-ray and x-ray-content, `10.x` elsewhere).
 3. `DotNetCoreCLI@2` restore, build with `/p:Version=$(targetVersion)`, pack with
    `versioningScheme: 'off'`, `nobuild: true`, `buildProperties: 'Version="$(targetVersion)"'`.
 4. One `NuGetCommand@2` push of `$(Build.ArtifactStagingDirectory)/**/*.nupkg` with
