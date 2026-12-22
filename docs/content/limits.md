@@ -34,7 +34,8 @@ foreach (var document in result.Results)
 | `MaxIterations` | 10,000,000 processing steps | reading stops |
 | `MaxArchiveSize` | 2 GiB unpacked | entries that do not fit are left out; a gzip keeps its start |
 | `MaxFilesInArchive` | 100,000 entries | the rest are left out |
-| `MaxCompressionRatio` | 100:1, for entries of 1 MiB or more | the entry is skipped |
+| `MaxCompressionRatio` | 100:1, for entries of 32 MiB or more | the entry is skipped |
+| `MaxHtmlElements` | 1,000,000 HTML tags | the rest of the page is left out; the HTML body of an e-mail is read as text |
 
 - `MaxContentSize` is not counted for plain text, DOCX, EPUB and e-mail.
 - Cells are kept in reading order. The warning names the sheets or tables that were cut short or
