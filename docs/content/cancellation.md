@@ -46,6 +46,24 @@ var asyncResult = await extractor.ExtractAsync(ExtractInput.FromUri("report.docx
 - OCR links the caller's token into each image's own timeout. The timeout abandons one image and
   adds a warning. The caller's cancellation abandons the whole extraction and throws.
 
+## Turning the built-in time limits off
+
+Extraction has two time limits of its own, both on by default. A PDF gets 25 seconds plus 50 ms per
+page, up to an hour, after which the remaining pages are left out. With OCR on, an image gets
+`OcrOptions.PerImageTimeout`, two minutes. A caller whose token already bounds the call can turn both
+off, so that the result does not depend on how fast the machine is:
+
+```csharp
+var config = new ExtractionConfig { Options = new XRayOptions { EnforceTimeLimits = false } };
+var result = new Extractor().Extract(ExtractInput.FromUri("report.pdf"), config, token);
+
+// or once, for the whole process:
+XRayOptions.Default = new XRayOptions { EnforceTimeLimits = false };
+```
+
+Only the token then stops a slow document. The limits on size and count in `SecurityLimits` stay in
+force.
+
 ## How the token reaches the code
 
 The token is ambient. `Extractor.Extract` installs it in an `AsyncLocal` for the extent of the
