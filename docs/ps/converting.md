@@ -145,7 +145,9 @@ On Linux, also reference a SkiaSharp native asset package, for example
 
 ## Differences from the Python original
 
-- JPEG XR images are not decoded.
+- JPEG XR images in XPS (`.wdp`, `.jxr`, `.hdp`) are decoded by the package itself. Their ICC profiles
+  are not applied.
+- scRGB colours in XPS (`sc#...`) are linear, and are converted to sRGB.
 - ICC-profile colours in XPS (`ContextColor`) use the original's fallback formula.
 - Cancellation, stream outputs, interpreter limits, error suppression and JPEG re-encoding are
   additions with no counterpart in the original. Output is unchanged when they are not used.

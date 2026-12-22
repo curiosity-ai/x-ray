@@ -107,5 +107,5 @@ prerelease suffixes; a higher version is a newer build.
 | X-Ray.Office | MPL-2.0 (derived from LibreOffice) |
 | X-Ray.Psd, X-Ray.Psd.Skia, X-Ray.Psd.Text, X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.PS.Skia, X-Ray.OneNote | MIT |
 | X-Ray.DocumentExtraction (not in the umbrella) | MIT AND Apache-2.0 |
-| X-Ray.PS | MIT AND OFL-1.1 (it bundles Liberation Serif under OFL-1.1 and DjVu Dingbats under the Bitstream Vera licence) |
-| X-Ray (umbrella) | MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1, covering what it installs |
+| X-Ray.PS | MIT AND BSD-2-Clause AND OFL-1.1 (its JPEG XR decoder is ported from jxrlib under BSD-2-Clause, and it bundles Liberation Serif under OFL-1.1 and DjVu Dingbats under the Bitstream Vera licence) |
+| X-Ray (umbrella) | MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1, covering what it installs |

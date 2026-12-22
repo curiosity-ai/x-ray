@@ -66,14 +66,14 @@ version to move just that one.
 
 ## License
 
-`MIT AND Apache-2.0 AND MPL-2.0 AND OFL-1.1`. The expression covers what this package installs:
+`MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1`. The expression covers what this package installs:
 
 - `X-Ray.Content` is MIT, except a handful of files derived from Apache-2.0-only Rust crates,
   which keep that license.
 - `X-Ray.Office` is MPL-2.0, matching the LibreOffice source it is derived from.
 - `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`,
   `X-Ray.PS.Skia` and `X-Ray.OneNote` are MIT.
-- `X-Ray.PS` is MIT, with the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
+- `X-Ray.PS` is MIT, with a JPEG XR decoder ported from jxrlib (BSD-2-Clause) and the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
   and DjVu Dingbats under the Bitstream Vera licence.
 
 Each member's package carries its own license and notices.
