@@ -48,6 +48,10 @@ links:
         link: /ics/
         icon: calendar
         description: "iCalendar and vCalendar: events, recurrence, attendees, writer."
+      - text: "X-Ray.Cgm"
+        link: /cgm/
+        icon: vector-square
+        description: "Computer Graphics Metafiles to SVG, text and hotspots."
       - text: "X-Ray.PS"
         link: /ps/
         icon: file-eps
@@ -78,7 +82,7 @@ footer:
 
 meta:
   title: " | X-Ray"
-  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PSD, email, iCalendar, PostScript/XPS and OneNote files."
+  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PSD, email, iCalendar, CGM, PostScript/XPS and OneNote files."
 
 breadcrumb:
   home: ":icon-house-chimney:"

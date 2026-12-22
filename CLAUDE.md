@@ -16,7 +16,7 @@ Keep this file under 15 KB. Procedures belong in `.claude/skills/<name>/SKILL.md
 | `curiosity-ai/x-ray` | `/home/user/x-ray` | `X-Ray`, `X-Ray.DocumentExtraction` | This repo: umbrella package, the `Microsoft.Extensions.DocumentExtraction` provider, docs site, shared skills. |
 | `curiosity-ai/x-ray-content` | `/home/user/x-ray-content` | `X-Ray.Content` | Content extraction (text, Markdown, HTML, JSON, metadata, tables, images; 90+ formats). Native C# port of the Rust `xberg` engine; C# in `dotnet/`, Rust upstream verbatim in `.reference/`. |
 | `curiosity-ai/x-ray-office` | `/home/user/x-ray-office` | `X-Ray.Office`, `X-Ray.Office.*` | C# port of LibreOffice's Writer/Calc/Impress readers and layout, rendering doc/docx/xls/xlsx/ppt/pptx/odt/ods/odp/rtf to PDF and images. C# in `dotnet/`; the surrounding LibreOffice tree is reference only, never built. Formerly "Paperless". Default branch `master`. |
-| `curiosity-ai/x-ray-others` | `/home/user/x-ray-others` | `X-Ray.Psd` (+ `.Skia`, `.Text`), `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.PS` (+ `.Skia`), `X-Ray.OneNote` | Single-format packages, one top-level folder each, sharing one build skeleton. |
+| `curiosity-ai/x-ray-others` | `/home/user/x-ray-others` | `X-Ray.Psd` (+ `.Skia`, `.Text`), `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.PS` (+ `.Skia`), `X-Ray.OneNote` | Single-format packages, one top-level folder each, sharing one build skeleton. |
 | `curiosity-ai/test_documents` | `/home/user/test_documents` | none | Shared fixture corpus: fork of `xberg-io/test_documents`, one folder per format, binaries in git. |
 
 What each `x-ray-others` package is:
@@ -29,6 +29,9 @@ What each `x-ray-others` package is:
 - `X-Ray.Ics`: iCalendar (RFC 5545) and vCalendar 1.0: reader, typed model, recurrence expansion,
   extraction of an appointment to HTML, text and Markdown, writer. Written from the specifications,
   not a port; no dependencies; MIT.
+- `X-Ray.Cgm`: Computer Graphics Metafiles (ISO/IEC 8632, WebCGM), binary and clear text, to SVG; text and
+  application structures (layers, hotspots, links). Written from the standard; no dependencies; MIT. Its fixtures
+  are committed in x-ray-others, not in test_documents.
 - `X-Ray.PS`: PostScript/EPS/XPS reading, conversion to PDF and images, interpreter limits.
   `X-Ray.PS.Skia` (SkiaSharp) is the optional raster writer that reproduces the original's output.
 - `X-Ray.OneNote`: OneNote `.one` reading, text, PDF and HTML export, best-effort notebook table of
@@ -42,7 +45,7 @@ Every package takes a `CancellationToken` last on public methods that do real wo
 `OperationCanceledException` and nothing else when cancelled, and writes large outputs to a
 `Stream`. The docs page `getting-started/cancellation-and-streaming` states the convention.
 
-Some members are ports of third-party open-source code (X-Ray.Ics is not: it was written from the RFCs). Credit an upstream the way its license
+Some members are ports of third-party open-source code (X-Ray.Ics and X-Ray.Cgm are not: they were written from the standards). Credit an upstream the way its license
 requires (keep its LICENSE and notices), but **do not name the vendor of the email, PS/XPS and
 OneNote upstreams in anything you write** (code, docs, commits, package metadata). Describe them
 as "the MIT-licensed library it was ported from".
@@ -154,7 +157,7 @@ Built with **Neko** (a .NET global tool, `dotnet tool update --global Neko`; the
   (`xray.curiosity.ai` CNAME `curiosity-ai.github.io`) and GitHub Pages on `gh-pages` are set
   up outside the repository.
 - Sections: `getting-started/`, one folder per package (`content/`, `office/`, `psd/`, `email/`,
-  `ics/`, `ps/`, `onenote/`), `contributing/`. Each folder has `index.yml` (label, icon, order) and
+  `ics/`, `cgm/`, `ps/`, `onenote/`), `contributing/`. Each folder has `index.yml` (label, icon, order) and
   `index.md`.
 - Build: `./build.sh` or `build.bat` (`neko build -i docs -o .build`). Check links with
   `Neko check-links -i docs` before committing; it must report no broken links.
