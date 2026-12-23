@@ -40,6 +40,7 @@ Install only the members you use:
 ```sh
 dotnet add package X-Ray.Content    # content extraction
 dotnet add package X-Ray.Office     # Word, Excel, PowerPoint: read and render to PDF/images
+dotnet add package X-Ray.Pdf        # PDF: draw, edit, sign, write
 dotnet add package X-Ray.Psd        # Photoshop PSD/PSB
 dotnet add package X-Ray.Psd.Skia   # optional: SkiaSharp interop for X-Ray.Psd
 dotnet add package X-Ray.Psd.Text   # optional: re-render PSD type layers
@@ -70,6 +71,7 @@ in a C# identifier:
 |---|---|
 | `X-Ray.Content` | `XRay.Content` |
 | `X-Ray.Office` | `XRay.Office` |
+| `X-Ray.Pdf` | `XRay.Pdf` |
 | `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text` | `XRay.Psd`, `XRay.Psd.Skia`, `XRay.Psd.Text` |
 | `X-Ray.Email` | `XRay.Email` |
 | `X-Ray.Ics` | `XRay.Ics` |
@@ -91,7 +93,7 @@ The core of every package is managed code. Native code enters only here:
 | X-Ray.PS.Skia | SkiaSharp | Skia raster output for PostScript, EPS and XPS pages. |
 
 `X-Ray.Psd`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.PS` and `X-Ray.OneNote` have no dependencies outside
-the .NET base class library.
+the .NET base class library. `X-Ray.Pdf` has no native code either; it depends on Microsoft's `System.Security.Cryptography.Pkcs`.
 
 ## Versions
 
@@ -105,7 +107,8 @@ prerelease suffixes; a higher version is a newer build.
 |---|---|
 | X-Ray.Content | MIT AND Apache-2.0 (a few files derive from Apache-2.0-only Rust crates) |
 | X-Ray.Office | MPL-2.0 (derived from LibreOffice) |
+| X-Ray.Pdf | MIT AND BSD-3-Clause AND Apache-2.0 AND OFL-1.1 AND IJG |
 | X-Ray.Psd, X-Ray.Psd.Skia, X-Ray.Psd.Text, X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.PS.Skia, X-Ray.OneNote | MIT |
 | X-Ray.DocumentExtraction (not in the umbrella) | MIT AND Apache-2.0 |
 | X-Ray.PS | MIT AND BSD-2-Clause AND OFL-1.1 (its JPEG XR decoder is ported from jxrlib under BSD-2-Clause, and it bundles Liberation Serif under OFL-1.1 and DjVu Dingbats under the Bitstream Vera licence) |
-| X-Ray (umbrella) | MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1, covering what it installs |
+| X-Ray (umbrella) | MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND IJG, covering what it installs |

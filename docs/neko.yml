@@ -36,6 +36,10 @@ links:
         link: /office/
         icon: file-word
         description: "Word, Excel and PowerPoint rendered to PDF and images."
+      - text: "X-Ray.Pdf"
+        link: /pdf/
+        icon: file-pdf
+        description: "PDF: draw pages, edit, sign, write searchable scans."
       - text: "X-Ray.Psd"
         link: /psd/
         icon: file-psd
@@ -82,7 +86,7 @@ footer:
 
 meta:
   title: " | X-Ray"
-  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PSD, email, iCalendar, CGM, PostScript/XPS and OneNote files."
+  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PDF, PSD, email, iCalendar, CGM, PostScript/XPS and OneNote files."
 
 breadcrumb:
   home: ":icon-house-chimney:"

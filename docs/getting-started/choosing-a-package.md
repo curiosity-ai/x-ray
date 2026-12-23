@@ -14,6 +14,7 @@ order: 3
 | Get tables, metadata, images and a heading tree out of a document | [X-Ray.Content](/content/) |
 | Turn a Word, Excel or PowerPoint document into a PDF or page images | [X-Ray.Office](/office/) |
 | Show a thumbnail or preview of an office document | [X-Ray.Office](/office/) |
+| Draw PDF pages, edit, sign or redact a PDF, or make a scan searchable | [X-Ray.Pdf](/pdf/) |
 | Composite a Photoshop file, export its layers, or read its type layers | [X-Ray.Psd](/psd/) |
 | Read, create or edit an Outlook message, or convert MSG to EML | [X-Ray.Email](/email/) |
 | Convert a technical illustration (CGM) to SVG, or read its text and hotspots | [X-Ray.Cgm](/cgm/) |
@@ -31,7 +32,7 @@ Several formats are read by more than one package, at different depths:
 | Files | X-Ray.Content | Format package |
 |---|---|---|
 | docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf | Text, Markdown, tables, metadata | [X-Ray.Office](/office/): layout and rendering |
-| PDF | Text, geometry, tables, form fields, bookmarks | (none; X-Ray.Office and X-Ray.PS write PDF) |
+| PDF | Text, geometry, tables, form fields, bookmarks | [X-Ray.Pdf](/pdf/): page images, editing, signatures, writing |
 | eml, msg | Body, headers and attachment list | [X-Ray.Email](/email/): the full MAPI model, HTML preview, attachments as files, writing |
 | psd, psb | Layer tree as headings, type-layer text, metadata (read through X-Ray.Psd) | [X-Ray.Psd](/psd/): compositing, pixels, the full layer model |
 | ics (iCalendar, vCalendar 1.0) | Not read | [X-Ray.Ics](/ics/): events, recurrence, attendees, writing |

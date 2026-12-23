@@ -25,6 +25,7 @@
   <ItemGroup>
     <XRayMember Include="X-Ray.Content"  Version="$(XRayContentVersion)" />
     <XRayMember Include="X-Ray.Office"   Version="$(XRayOfficeVersion)" />
+    <XRayMember Include="X-Ray.Pdf"      Version="$(XRayPdfVersion)" />
     <XRayMember Include="X-Ray.Psd"      Version="$(XRayPsdVersion)" />
     <XRayMember Include="X-Ray.Psd.Skia" Version="$(XRayPsdSkiaVersion)" />
     <XRayMember Include="X-Ray.Psd.Text" Version="$(XRayPsdTextVersion)" />

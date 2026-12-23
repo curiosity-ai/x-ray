@@ -29,6 +29,7 @@ A call that completes with a token returns the same result it returns without on
 |---|---|---|---|
 | X-Ray.Content | `Extractor.Extract`, `ExtractAsync` | Not applicable: the result is a document model | [Cancellation](/content/cancellation) |
 | X-Ray.Office | `OfficeDocument.Open`, `Extract`, `Layout`, `PdfRenderer`, `RasterRenderer`, `SheetHtmlWriter`, the markup writers | PDF, raster pages and sheet HTML | [Cancellation and limits](/office/cancellation-and-limits) |
+| X-Ray.Pdf | `OpenAsync`, `SaveAsync`; drawing and reading through `RenderOptions` and `ContentOptions` | PDF and page images | [Limits and cancellation](/pdf/) |
 | X-Ray.Psd | `Load`, `LoadAsync`, `ExtractText`, `Render`, `RenderBands`, the encoders | PNG, JPEG, thumbnail, and bands | [Streams, cancellation and large files](/psd/streams-and-cancellation) |
 | X-Ray.Email | Every load, save, convert, render and copy | MSG, EML, HTML preview, attachments | [Streams, cancellation and limits](/email/streams-and-cancellation) |
 | X-Ray.Ics | Every load, expand, render and save | `Save`, `ToHtml`, `WriteTo` | [Writing, limits and cancellation](/ics/writing-and-limits) |

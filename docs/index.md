@@ -49,6 +49,10 @@ Text, Markdown, HTML, Djot and JSON from 90+ formats: Office, PDF, HTML, email, 
 Reads Word, Excel and PowerPoint documents, modern and legacy (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf) and renders them to PDF and images with LibreOffice's layout rules.
 :::
 
+::: card {variant="grid" icon="file-pdf" title="X-Ray.Pdf" link="/pdf/"}
+PDF files: text, page images, editing, forms, signatures and encryption, and writing new files, scans with a searchable text layer included. No native code.
+:::
+
 ::: card {variant="grid" icon="file-psd" title="X-Ray.Psd" link="/psd/"}
 Photoshop PSD and PSB: the layer tree, compositing to PNG or JPEG, and all text. Optional `X-Ray.Psd.Skia` and `X-Ray.Psd.Text` add Skia interop and type-layer re-rendering.
 :::
@@ -87,7 +91,7 @@ A provider for the Microsoft document extraction abstraction (`DocumentExtractio
 |---|---|---|
 | [X-Ray.Content](/content/) | "What does this document say?" | Text and markup, metadata, tables, an element tree |
 | [X-Ray.Office](/office/) | "What does this document look like?" | PDF pages and raster images |
-| [X-Ray.Psd](/psd/), [X-Ray.Email](/email/), [X-Ray.Ics](/ics/), [X-Ray.Cgm](/cgm/), [X-Ray.PS](/ps/), [X-Ray.OneNote](/onenote/) | "Give me the object model of this one format." | A typed document model, plus rendering or conversion where the format has one |
+| [X-Ray.Pdf](/pdf/), [X-Ray.Psd](/psd/), [X-Ray.Email](/email/), [X-Ray.Ics](/ics/), [X-Ray.Cgm](/cgm/), [X-Ray.PS](/ps/), [X-Ray.OneNote](/onenote/) | "Give me the object model of this one format." | A typed document model, plus rendering or conversion where the format has one |
 
 X-Ray.Content is the broad one: it covers many formats at the level a search index or a
 language model needs. The format packages go deep on one family of files each, with a full

@@ -25,7 +25,7 @@
          OFL-1.1 and Apache-2.0 for the fonts it bundles; X-Ray.PS is MIT AND BSD-2-Clause (its JPEG XR decoder) AND OFL-1.1 for the same
          reason. The Bitstream Vera licence of the DejaVu and DjVu fonts is not in any expression, because
          nuget.org accepts only OSI or FSF approved ids and rejects Bitstream-Vera; the other members, X-Ray.Ics among them, are MIT. -->
-    <PackageLicenseExpression>MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND IJG</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>x-ray;metapackage;document;extraction;content;office;pdf;psd;email;ics;icalendar;cgm;postscript;xps;onenote</PackageTags>
     <IsPackable>true</IsPackable>

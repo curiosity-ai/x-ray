@@ -22,6 +22,7 @@ dotnet add package X-Ray
 |---|---|
 | [`X-Ray.Content`](https://www.nuget.org/packages/X-Ray.Content/) | Content extraction for search and LLM use: text, Markdown, HTML, JSON, metadata, tables and images from PDF, Office, HTML, email, archives and 90+ more formats. |
 | [`X-Ray.Office`](https://www.nuget.org/packages/X-Ray.Office/) | Reads Word, Excel and PowerPoint documents (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf and more) and renders them to PDF and images, following LibreOffice's layout. |
+| [`X-Ray.Pdf`](https://www.nuget.org/packages/X-Ray.Pdf/) | PDF: text, drawing pages, editing, forms, signatures, encryption, and writing, searchable scans included. |
 | [`X-Ray.Psd`](https://www.nuget.org/packages/X-Ray.Psd/) | Photoshop PSD/PSB: layer tree, compositing to PNG/JPEG, and text extraction. No dependencies outside the BCL. |
 | [`X-Ray.Psd.Skia`](https://www.nuget.org/packages/X-Ray.Psd.Skia/) | SkiaSharp interop for X-Ray.Psd (`SKBitmap`, `SKImage`, WebP and other Skia encoders). |
 | [`X-Ray.Psd.Text`](https://www.nuget.org/packages/X-Ray.Psd.Text/) | Re-renders PSD type layers from their text with SkiaSharp and HarfBuzz. |
@@ -66,7 +67,7 @@ version to move just that one.
 
 ## License
 
-`MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1`. The expression covers what this package installs:
+`MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND IJG`. The expression covers what this package installs:
 
 - `X-Ray.Content` is MIT, except a handful of files derived from Apache-2.0-only Rust crates,
   which keep that license.
@@ -75,5 +76,7 @@ version to move just that one.
   `X-Ray.PS.Skia` and `X-Ray.OneNote` are MIT.
 - `X-Ray.PS` is MIT, with a JPEG XR decoder ported from jxrlib (BSD-2-Clause) and the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
   and DjVu Dingbats under the Bitstream Vera licence.
+- `X-Ray.Pdf` is MIT, with parts and data under BSD-3-Clause, Apache-2.0, OFL-1.1 (its fonts) and the Independent JPEG
+  Group's licence.
 
 Each member's package carries its own license and notices.
