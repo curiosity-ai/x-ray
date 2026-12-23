@@ -29,6 +29,9 @@ dotnet add package X-Ray
 | [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML and Compound File Binary containers: read, create, convert, HTML preview, attachments as files. |
 | [`X-Ray.Ics`](https://www.nuget.org/packages/X-Ray.Ics/) | iCalendar and vCalendar 1.0: typed events, recurrence expansion, extraction to HTML, text and Markdown, writer. |
 | [`X-Ray.Cgm`](https://www.nuget.org/packages/X-Ray.Cgm/) | Computer Graphics Metafiles (CGM, WebCGM): conversion to SVG, text, layers and hotspots. |
+| [`X-Ray.Visio`](https://www.nuget.org/packages/X-Ray.Visio/) | Visio drawings (`.vsd` from Visio 5, `.vsdx`, `.vdx`, stencils and templates): every page to SVG and PDF, text, shapes and shape data. |
+| [`X-Ray.3D`](https://www.nuget.org/packages/X-Ray.3D/) | 3D and CAD files (STEP, IFC, DXF, DGN, glTF, STL, FBX, SolidWorks and more): metadata, conversion to GLB, drawings to SVG. |
+| [`X-Ray.Cab`](https://www.nuget.org/packages/X-Ray.Cab/) | Microsoft Cabinet files (`.cab`, `.onepkg`): lists the files and unpacks them as streams. |
 | [`X-Ray.PS`](https://www.nuget.org/packages/X-Ray.PS/) | PostScript, EPS and XPS: reading, and conversion to PDF and images. |
 | [`X-Ray.PS.Skia`](https://www.nuget.org/packages/X-Ray.PS.Skia/) | Optional SkiaSharp raster writer for X-Ray.PS. |
 | [`X-Ray.OneNote`](https://www.nuget.org/packages/X-Ray.OneNote/) | OneNote `.one` files: pages, text, images, tables, and export to PDF and HTML. |
@@ -72,10 +75,12 @@ version to move just that one.
 - `X-Ray.Content` is MIT, except a handful of files derived from Apache-2.0-only Rust crates,
   which keep that license.
 - `X-Ray.Office` is MPL-2.0, matching the LibreOffice source it is derived from.
-- `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`,
+- `X-Ray.Psd`, `X-Ray.Psd.Skia`, `X-Ray.Psd.Text`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.3D`,
   `X-Ray.PS.Skia` and `X-Ray.OneNote` are MIT.
 - `X-Ray.PS` is MIT, with a JPEG XR decoder ported from jxrlib (BSD-2-Clause) and the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
   and DjVu Dingbats under the Bitstream Vera licence.
+- `X-Ray.Visio` is MIT, with a reader for the binary files ported from libvisio (MPL-2.0).
+- `X-Ray.Cab` is MIT, with parts ported from go-cabfile (Apache-2.0).
 - `X-Ray.Pdf` is MIT, with parts and data under BSD-3-Clause, Apache-2.0, OFL-1.1 (its fonts) and the Independent JPEG
   Group's licence.
 

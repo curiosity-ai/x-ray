@@ -18,7 +18,7 @@
 
     <!-- NuGet package metadata. Authors, icon and repository come from Directory.Build.props. -->
     <PackageId>X-Ray</PackageId>
-    <Description>The umbrella package for the X-Ray family of .NET libraries. Carries no code of its own: installing it brings in every X-Ray package, for content extraction (X-Ray.Content), rendering office documents to PDF and images (X-Ray.Office), and reading Photoshop (X-Ray.Psd), email (X-Ray.Email), iCalendar (X-Ray.Ics), Computer Graphics Metafiles (X-Ray.Cgm), PostScript and XPS (X-Ray.PS) and OneNote (X-Ray.OneNote) files. Install a single member directly if you only need one.</Description>
+    <Description>The umbrella package for the X-Ray family of .NET libraries. Carries no code of its own: installing it brings in every X-Ray package, for content extraction (X-Ray.Content), rendering office documents to PDF and images (X-Ray.Office), and reading Photoshop (X-Ray.Psd), email (X-Ray.Email), iCalendar (X-Ray.Ics), Computer Graphics Metafiles (X-Ray.Cgm), Visio drawings (X-Ray.Visio), 3D and CAD files (X-Ray.3D), Cabinet files (X-Ray.Cab), PostScript and XPS (X-Ray.PS) and OneNote (X-Ray.OneNote) files. Install a single member directly if you only need one.</Description>
     <!-- A metapackage's expression has to cover what it installs, not what it contains (nothing).
          X-Ray.Content is MIT AND Apache-2.0 (some files derive from Apache-2.0-only Rust crates),
          X-Ray.Office is MPL-2.0 (it derives from LibreOffice), and its X-Ray.Office.Text member adds
@@ -27,7 +27,7 @@
          nuget.org accepts only OSI or FSF approved ids and rejects Bitstream-Vera; the other members, X-Ray.Ics among them, are MIT. -->
     <PackageLicenseExpression>MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND IJG</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageTags>x-ray;metapackage;document;extraction;content;office;pdf;psd;email;ics;icalendar;cgm;postscript;xps;onenote</PackageTags>
+    <PackageTags>x-ray;metapackage;document;extraction;content;office;pdf;psd;email;ics;icalendar;cgm;visio;vsdx;cad;3d;cab;postscript;xps;onenote</PackageTags>
     <IsPackable>true</IsPackable>
 
     <!-- A metapackage ships dependencies, not assemblies. `IncludeBuildOutput=false` drops the

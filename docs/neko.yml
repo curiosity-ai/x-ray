@@ -56,6 +56,18 @@ links:
         link: /cgm/
         icon: vector-square
         description: "Computer Graphics Metafiles to SVG, text and hotspots."
+      - text: "X-Ray.Visio"
+        link: /visio/
+        icon: diagram-project
+        description: "Visio drawings to SVG and PDF, with text and shape data."
+      - text: "X-Ray.3D"
+        link: /3d/
+        icon: cube
+        description: "3D and CAD files to GLB and SVG, with metadata."
+      - text: "X-Ray.Cab"
+        link: /cab/
+        icon: box
+        description: "Cabinet files, unpacked as streams."
       - text: "X-Ray.PS"
         link: /ps/
         icon: file-eps
@@ -86,7 +98,7 @@ footer:
 
 meta:
   title: " | X-Ray"
-  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PDF, PSD, email, iCalendar, CGM, PostScript/XPS and OneNote files."
+  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PDF, PSD, email, iCalendar, CGM, Visio, CAD, PostScript/XPS and OneNote files."
 
 breadcrumb:
   home: ":icon-house-chimney:"

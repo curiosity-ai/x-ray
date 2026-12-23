@@ -32,6 +32,9 @@
     <XRayMember Include="X-Ray.Email"    Version="$(XRayEmailVersion)" />
     <XRayMember Include="X-Ray.Ics"      Version="$(XRayIcsVersion)" />
     <XRayMember Include="X-Ray.Cgm"      Version="$(XRayCgmVersion)" />
+    <XRayMember Include="X-Ray.Visio"    Version="$(XRayVisioVersion)" />
+    <XRayMember Include="X-Ray.3D"       Version="$(XRay3DVersion)" />
+    <XRayMember Include="X-Ray.Cab"      Version="$(XRayCabVersion)" />
     <XRayMember Include="X-Ray.PS"       Version="$(XRayPSVersion)" />
     <XRayMember Include="X-Ray.PS.Skia"  Version="$(XRayPSSkiaVersion)" />
     <XRayMember Include="X-Ray.OneNote"  Version="$(XRayOneNoteVersion)" />
