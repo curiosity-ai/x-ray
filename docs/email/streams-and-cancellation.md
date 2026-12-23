@@ -1,7 +1,7 @@
 ---
 label: Streams, cancellation and limits
 icon: hourglass-end
-order: 5
+order: 6
 tags: [email, streams, cancellation]
 ---
 

@@ -25,6 +25,7 @@ order: 3
 | Read OneNote pages or export them to PDF or HTML | [X-Ray.OneNote](/onenote/) |
 | Plug X-Ray.Content into code written against `DocumentExtractionClient` | [X-Ray.DocumentExtraction](/documentextraction/) |
 | Read an invitation: organizer, attendees, recurrence, attachments; or write an `.ics` file | [X-Ray.Ics](/ics/) |
+| List the messages of a PST, OST or mbox, and take each out as a file | [X-Ray.Email](/email/archives) |
 | Convert a message to an HTML preview, or save its attachments as files | [X-Ray.Email](/email/) |
 | Read text from scanned pages or from images inside documents | [X-Ray.Content](/content/) with OCR enabled |
 

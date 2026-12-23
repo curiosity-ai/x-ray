@@ -26,7 +26,7 @@ What each `x-ray-others` package is:
 - `X-Ray.Psd`: PSD/PSB reading, compositing, text extraction; no dependencies. `X-Ray.Psd.Skia`
   (SkiaSharp interop) and `X-Ray.Psd.Text` (type-layer re-rendering, SkiaSharp + HarfBuzz) are
   optional add-ons. Ported from the Patchy image editor.
-- `X-Ray.Email`: MSG/EML/CFB reading and writing, MSG to EML conversion, HTML preview, body
+- `X-Ray.Email`: MSG/EML/CFB reading and writing, PST/OST/mbox as archives, MSG to EML conversion, HTML preview, body
   fallbacks, attachments as files.
 - `X-Ray.Ics`: iCalendar (RFC 5545) and vCalendar 1.0: reader, typed model, recurrence expansion,
   extraction of an appointment to HTML, text and Markdown, writer. Written from the specifications,

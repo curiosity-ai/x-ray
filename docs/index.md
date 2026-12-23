@@ -58,7 +58,7 @@ Photoshop PSD and PSB: the layer tree, compositing to PNG or JPEG, and all text.
 :::
 
 ::: card {variant="grid" icon="envelope" title="X-Ray.Email" link="/email/"}
-Outlook `.msg`, `.eml` and Compound File Binary containers: read, create, edit and convert between MSG and EML, with an HTML preview and attachments as files.
+Outlook `.msg`, `.eml`, `.pst`, `.ost` and mbox files, and Compound File Binary containers: read, create, edit and convert between MSG and EML, with an HTML preview and attachments as files.
 :::
 
 ::: card {variant="grid" icon="calendar" title="X-Ray.Ics" link="/ics/"}

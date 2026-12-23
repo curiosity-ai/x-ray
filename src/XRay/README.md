@@ -26,7 +26,7 @@ dotnet add package X-Ray
 | [`X-Ray.Psd`](https://www.nuget.org/packages/X-Ray.Psd/) | Photoshop PSD/PSB: layer tree, compositing to PNG/JPEG, and text extraction. No dependencies outside the BCL. |
 | [`X-Ray.Psd.Skia`](https://www.nuget.org/packages/X-Ray.Psd.Skia/) | SkiaSharp interop for X-Ray.Psd (`SKBitmap`, `SKImage`, WebP and other Skia encoders). |
 | [`X-Ray.Psd.Text`](https://www.nuget.org/packages/X-Ray.Psd.Text/) | Re-renders PSD type layers from their text with SkiaSharp and HarfBuzz. |
-| [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML and Compound File Binary containers: read, create, convert, HTML preview, attachments as files. |
+| [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML, PST, OST and mbox, and Compound File Binary containers: read, create, convert, HTML preview, attachments as files. |
 | [`X-Ray.Ics`](https://www.nuget.org/packages/X-Ray.Ics/) | iCalendar and vCalendar 1.0: typed events, recurrence expansion, extraction to HTML, text and Markdown, writer. |
 | [`X-Ray.Cgm`](https://www.nuget.org/packages/X-Ray.Cgm/) | Computer Graphics Metafiles (CGM, WebCGM): conversion to SVG, text, layers and hotspots. |
 | [`X-Ray.Visio`](https://www.nuget.org/packages/X-Ray.Visio/) | Visio drawings (`.vsd` from Visio 5, `.vsdx`, `.vdx`, stencils and templates): every page to SVG and PDF, text, shapes and shape data. |

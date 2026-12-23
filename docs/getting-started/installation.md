@@ -44,7 +44,7 @@ dotnet add package X-Ray.Pdf        # PDF: draw, edit, sign, write
 dotnet add package X-Ray.Psd        # Photoshop PSD/PSB
 dotnet add package X-Ray.Psd.Skia   # optional: SkiaSharp interop for X-Ray.Psd
 dotnet add package X-Ray.Psd.Text   # optional: re-render PSD type layers
-dotnet add package X-Ray.Email      # MSG, EML, CFB
+dotnet add package X-Ray.Email      # MSG, EML, PST, OST, mbox, CFB
 dotnet add package X-Ray.Ics        # iCalendar and vCalendar: events, recurrence, writing
 dotnet add package X-Ray.Cgm        # Computer Graphics Metafiles to SVG
 dotnet add package X-Ray.Visio      # Visio drawings to SVG and PDF
