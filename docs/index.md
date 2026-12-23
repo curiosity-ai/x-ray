@@ -46,7 +46,7 @@ Text, Markdown, HTML, Djot and JSON from 90+ formats: Office, PDF, HTML, email, 
 :::
 
 ::: card {variant="grid" icon="file-word" title="X-Ray.Office" link="/office/"}
-Reads Word, Excel and PowerPoint documents, modern and legacy (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf) and renders them to PDF and images with LibreOffice's layout rules.
+Reads Word, Excel and PowerPoint documents, modern and legacy (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, odg, rtf) and renders them to PDF and images with LibreOffice's layout rules.
 :::
 
 ::: card {variant="grid" icon="file-pdf" title="X-Ray.Pdf" link="/pdf/"}

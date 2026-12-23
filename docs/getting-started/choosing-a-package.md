@@ -37,6 +37,7 @@ Several formats are read by more than one package, at different depths:
 | Files | X-Ray.Content | Format package |
 |---|---|---|
 | docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf | Text, Markdown, tables, metadata | [X-Ray.Office](/office/): layout and rendering |
+| odg, otg, fodg | Not read | [X-Ray.Office](/office/): layout and rendering |
 | PDF | Text, geometry, tables, form fields, bookmarks | [X-Ray.Pdf](/pdf/): page images, editing, signatures, writing |
 | eml, msg | Body, headers and attachment list | [X-Ray.Email](/email/): the full MAPI model, HTML preview, attachments as files, writing |
 | psd, psb | Layer tree as headings, type-layer text, metadata (read through X-Ray.Psd) | [X-Ray.Psd](/psd/): compositing, pixels, the full layer model |

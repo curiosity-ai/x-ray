@@ -21,7 +21,7 @@ dotnet add package X-Ray
 | Package | What it does |
 |---|---|
 | [`X-Ray.Content`](https://www.nuget.org/packages/X-Ray.Content/) | Content extraction for search and LLM use: text, Markdown, HTML, JSON, metadata, tables and images from PDF, Office, HTML, email, archives and 90+ more formats. |
-| [`X-Ray.Office`](https://www.nuget.org/packages/X-Ray.Office/) | Reads Word, Excel and PowerPoint documents (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf and more) and renders them to PDF and images, following LibreOffice's layout. |
+| [`X-Ray.Office`](https://www.nuget.org/packages/X-Ray.Office/) | Reads Word, Excel and PowerPoint documents (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, odg, rtf and more) and renders them to PDF and images, following LibreOffice's layout. |
 | [`X-Ray.Pdf`](https://www.nuget.org/packages/X-Ray.Pdf/) | PDF: text, drawing pages, editing, forms, signatures, encryption, and writing, searchable scans included. |
 | [`X-Ray.Psd`](https://www.nuget.org/packages/X-Ray.Psd/) | Photoshop PSD/PSB: layer tree, compositing to PNG/JPEG, and text extraction. No dependencies outside the BCL. |
 | [`X-Ray.Psd.Skia`](https://www.nuget.org/packages/X-Ray.Psd.Skia/) | SkiaSharp interop for X-Ray.Psd (`SKBitmap`, `SKImage`, WebP and other Skia encoders). |
