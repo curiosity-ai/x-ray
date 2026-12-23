@@ -91,6 +91,27 @@ SpreadsheetPages sheets = (SpreadsheetPages)((IPaginatedDocument)book).Layout();
 SheetHtmlWriter.Write(sheets, File.Create("report.html"));
 ```
 
+For a preview in a browser, leave out the data only a spreadsheet program reads and have the charts, pictures and
+sparklines drawn. The writer hands you each drawing as a page of its size, and writes an `<img>` with the `src` you
+return:
+
+```csharp
+var raster = new RasterRenderer(new RasterRenderOptions { Dpi = 144, Background = Colour.Transparent });
+
+SheetHtmlWriter.Write(sheets, output, new SheetHtmlOptions
+{
+    Navigation      = SheetHtmlNavigation.Tabs,
+    WriteImportData = false,
+    ShowGridLines   = true,
+    DrawingSource   = drawing =>
+    {
+        using var png = new MemoryStream();
+        raster.RenderToPng(drawing, png);
+        return "data:image/png;base64," + Convert.ToBase64String(png.ToArray());
+    },
+});
+```
+
 To check what a file is without reading it, `Identify` reads only the container header:
 
 ```csharp
