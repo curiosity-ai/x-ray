@@ -101,6 +101,15 @@ FormatIdentification format = OfficeDocument.Identify("unknown.bin");
 Console.WriteLine(format.IsEncrypted);
 ```
 
+## Fonts of your own
+
+Documents are laid out with the fonts installed on the machine and the ones the package brings. To add a folder of
+fonts that are not installed, name it once when the application starts:
+
+```csharp
+SystemFontIndex.AdditionalDirectories = ["/opt/my-app/fonts"];
+```
+
 ## More in this section
 
 :::: card-grid

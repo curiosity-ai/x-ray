@@ -90,7 +90,38 @@ Related options:
 - `IncludeDocumentStructure = true` adds the heading tree in `ExtractedDocument.Document`.
 - `RenderPagesInOutputFormat = true` renders each entry of `ExtractedDocument.Pages` in the
   chosen output format too, so you can keep the Markdown and know which page each part is on.
+- `PageTexts` gives a Word document the pages it does not state itself (see
+  [Pages of a Word document](#pages-of-a-word-document)).
 - `ResultFormat.ElementBased` returns the flat element stream instead of one rendered string.
+
+## Pages of a Word document
+
+A Word, RTF or OpenDocument text file does not say where its pages end: that is decided when it is laid out.
+X-Ray.Office does the layout, and `ExtractionConfig.PageTexts` takes the text of its pages, so that the Markdown
+comes page by page under the same page numbers as the PDF or the thumbnails.
+
+```csharp
+using var document = OfficeDocument.Open("report.docx");
+var pages = (WordProcessingPages)((IPaginatedDocument)document).Layout();
+
+var result = new Extractor(Registry.RegisterDefaults()).Extract(
+    ExtractInput.FromUri("report.docx"),
+    new ExtractionConfig
+    {
+        OutputFormat              = OutputFormat.Markdown,
+        RenderPagesInOutputFormat = true,
+        PageTexts                 = pages.PageTexts,
+    });
+
+foreach (var page in result.Results[0].Pages!)
+    Console.WriteLine($"--- {page.PageNumber}\n{page.FormattedContent}");
+```
+
+- A paragraph, list item or table row that crosses a page is cut where the page ends. `Content` keeps it whole.
+- A table that continues on another page has its header row repeated there.
+- A footnote is on the page that cites it.
+- The texts are only used to find the page ends. When they have little in common with the document, the pages are
+  a guess and a processing warning with the source `page_texts` says so.
 
 ## Formats it reads
 
