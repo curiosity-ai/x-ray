@@ -27,7 +27,7 @@ or COM interop.
 
 The format is always identified from the file's content, not its extension. Macro-enabled
 files are read as data: the package reports that macros are present and never runs them.
-Draw, Math and Base documents, and writing any office format, are out of scope.
+Other Draw formats, Math and Base documents, and writing any office format, are out of scope.
 
 ## Install
 
