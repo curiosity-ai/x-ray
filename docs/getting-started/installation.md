@@ -48,6 +48,7 @@ dotnet add package X-Ray.Email      # MSG, EML, PST, OST, mbox, CFB
 dotnet add package X-Ray.Ics        # iCalendar and vCalendar: events, recurrence, writing
 dotnet add package X-Ray.Cgm        # Computer Graphics Metafiles to SVG
 dotnet add package X-Ray.Visio      # Visio drawings to SVG and PDF
+dotnet add package X-Ray.Publisher  # Publisher files to SVG and PDF
 dotnet add package X-Ray.3D         # 3D and CAD files to GLB and SVG
 dotnet add package X-Ray.Cab        # Cabinet files
 dotnet add package X-Ray.PS         # PostScript, EPS, XPS
@@ -80,6 +81,7 @@ in a C# identifier:
 | `X-Ray.Ics` | `XRay.Ics` |
 | `X-Ray.Cgm` | `XRay.Cgm` |
 | `X-Ray.Visio` | `XRay.Visio` |
+| `X-Ray.Publisher` | `XRay.Publisher` |
 | `X-Ray.3D` | `XRay.ThreeD` |
 | `X-Ray.Cab` | `XRay.Cab` |
 | `X-Ray.PS`, `X-Ray.PS.Skia` | `XRay.PS`, `XRay.PS.Skia` |
@@ -99,7 +101,7 @@ The core of every package is managed code. Native code enters only here:
 | X-Ray.PS.Skia | SkiaSharp | Skia raster output for PostScript, EPS and XPS pages. |
 
 `X-Ray.Psd`, `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.3D`, `X-Ray.Cab`, `X-Ray.PS` and `X-Ray.OneNote` have no dependencies outside
-the .NET base class library. `X-Ray.Pdf` has no native code either; it depends on Microsoft's `System.Security.Cryptography.Pkcs`. `X-Ray.Visio` depends on X-Ray.Pdf.
+the .NET base class library. `X-Ray.Pdf` has no native code either; it depends on Microsoft's `System.Security.Cryptography.Pkcs`. `X-Ray.Visio` and `X-Ray.Publisher` depend on X-Ray.Pdf.
 
 ## Versions
 
@@ -115,6 +117,7 @@ prerelease suffixes; a higher version is a newer build.
 | X-Ray.Office | MPL-2.0 (derived from LibreOffice) |
 | X-Ray.Pdf | MIT AND BSD-3-Clause AND Apache-2.0 AND OFL-1.1 AND IJG |
 | X-Ray.Visio | MIT AND MPL-2.0 (its reader for binary files is ported from libvisio) |
+| X-Ray.Publisher | MIT AND MPL-2.0 (its reader for Publisher 97 to 2000 is ported from libmspub) |
 | X-Ray.Cab | MIT AND Apache-2.0 (parts are ported from go-cabfile) |
 | X-Ray.Psd, X-Ray.Psd.Skia, X-Ray.Psd.Text, X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.3D, X-Ray.PS.Skia, X-Ray.OneNote | MIT |
 | X-Ray.DocumentExtraction (not in the umbrella) | MIT AND Apache-2.0 |

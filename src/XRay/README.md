@@ -30,6 +30,7 @@ dotnet add package X-Ray
 | [`X-Ray.Ics`](https://www.nuget.org/packages/X-Ray.Ics/) | iCalendar and vCalendar 1.0: typed events, recurrence expansion, extraction to HTML, text and Markdown, writer. |
 | [`X-Ray.Cgm`](https://www.nuget.org/packages/X-Ray.Cgm/) | Computer Graphics Metafiles (CGM, WebCGM): conversion to SVG, text, layers and hotspots. |
 | [`X-Ray.Visio`](https://www.nuget.org/packages/X-Ray.Visio/) | Visio drawings (`.vsd` from Visio 5, `.vsdx`, `.vdx`, stencils and templates): every page to SVG and PDF, text, shapes and shape data. |
+| [`X-Ray.Publisher`](https://www.nuget.org/packages/X-Ray.Publisher/) | Microsoft Publisher files (`.pub`, 97 and later): every page to SVG and PDF, text in reading order, pictures. |
 | [`X-Ray.3D`](https://www.nuget.org/packages/X-Ray.3D/) | 3D and CAD files (STEP, IFC, DXF, DGN, glTF, STL, FBX, SolidWorks and more): metadata, conversion to GLB, drawings to SVG. |
 | [`X-Ray.Cab`](https://www.nuget.org/packages/X-Ray.Cab/) | Microsoft Cabinet files (`.cab`, `.onepkg`): lists the files and unpacks them as streams. |
 | [`X-Ray.PS`](https://www.nuget.org/packages/X-Ray.PS/) | PostScript, EPS and XPS: reading, and conversion to PDF and images. |
@@ -80,6 +81,7 @@ version to move just that one.
 - `X-Ray.PS` is MIT, with a JPEG XR decoder ported from jxrlib (BSD-2-Clause) and the fonts it bundles under their own terms: Liberation Serif under OFL-1.1
   and DjVu Dingbats under the Bitstream Vera licence.
 - `X-Ray.Visio` is MIT, with a reader for the binary files ported from libvisio (MPL-2.0).
+- `X-Ray.Publisher` is MIT (derived from OfficeIMO), with a reader for Publisher 97 to 2000 ported from libmspub (MPL-2.0).
 - `X-Ray.Cab` is MIT, with parts ported from go-cabfile (Apache-2.0).
 - `X-Ray.Pdf` is MIT, with parts and data under BSD-3-Clause, Apache-2.0, OFL-1.1 (its fonts) and the Independent JPEG
   Group's licence.

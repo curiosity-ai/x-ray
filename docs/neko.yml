@@ -60,6 +60,10 @@ links:
         link: /visio/
         icon: diagram-project
         description: "Visio drawings to SVG and PDF, with text and shape data."
+      - text: "X-Ray.Publisher"
+        link: /publisher/
+        icon: newspaper
+        description: "Publisher files to SVG and PDF, with text and pictures."
       - text: "X-Ray.3D"
         link: /3d/
         icon: cube
@@ -98,7 +102,7 @@ footer:
 
 meta:
   title: " | X-Ray"
-  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PDF, PSD, email, iCalendar, CGM, Visio, CAD, PostScript/XPS and OneNote files."
+  description: "Documentation for X-Ray: pure C# .NET packages for content extraction, rendering documents to PDF and images, and reading PDF, PSD, email, iCalendar, CGM, Visio, Publisher, CAD, PostScript/XPS and OneNote files."
 
 breadcrumb:
   home: ":icon-house-chimney:"
