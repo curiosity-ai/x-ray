@@ -129,8 +129,9 @@ foreach (var page in result.Results[0].Pages!)
   WordPerfect, HWP/HWPX, iWork
 - **PDF**: text, geometry, tables, form fields, annotations, embedded files, bookmarks, page labels, XMP, and encrypted documents opened with a password (see [PDF](/content/pdf))
 - **Markup and web**: HTML, XML, Markdown, MDX, Djot, AsciiDoc, reStructuredText, Org, Typst,
-  LaTeX, DocBook, JATS, OPML
+  LaTeX, DocBook, JATS, OPML, and [saved web pages](/content/web-pages-and-projects) (MHTML, Safari web archives)
 - **Email**: EML, MSG, PST
+- **Plans**: [Microsoft Project](/content/web-pages-and-projects) (MPP, MPT, MPX, Project XML)
 - **Books**: EPUB, FictionBook
 - **Data**: CSV/TSV, DBF, JSON/JSONL, YAML, TOML, Jupyter notebooks
 - **Academic**: BibTeX and citation formats
@@ -186,6 +187,9 @@ The token overloads, the ambient token contract, and what cannot be interrupted.
 :::
 ::: card {variant="grid" icon="file-psd" title="Photoshop documents" link="/content/photoshop"}
 How a PSD or PSB becomes headings, text and metadata.
+:::
+::: card {variant="grid" icon="globe" title="Saved web pages and Project" link="/content/web-pages-and-projects"}
+MHTML and Safari web archives as text and as a safe preview, and Microsoft Project plans.
 :::
 ::::
 
