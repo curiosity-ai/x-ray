@@ -103,6 +103,7 @@ SheetHtmlWriter.Write(sheets, output, new SheetHtmlOptions
     Navigation      = SheetHtmlNavigation.Tabs,
     WriteImportData = false,
     ShowGridLines   = true,
+    FillWindow      = true,   // the sheet scrolls inside the frame, under its tabs
     DrawingSource   = drawing =>
     {
         using var png = new MemoryStream();
