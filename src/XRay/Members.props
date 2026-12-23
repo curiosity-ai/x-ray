@@ -25,12 +25,17 @@
   <ItemGroup>
     <XRayMember Include="X-Ray.Content"  Version="$(XRayContentVersion)" />
     <XRayMember Include="X-Ray.Office"   Version="$(XRayOfficeVersion)" />
+    <XRayMember Include="X-Ray.Pdf"      Version="$(XRayPdfVersion)" />
     <XRayMember Include="X-Ray.Psd"      Version="$(XRayPsdVersion)" />
     <XRayMember Include="X-Ray.Psd.Skia" Version="$(XRayPsdSkiaVersion)" />
     <XRayMember Include="X-Ray.Psd.Text" Version="$(XRayPsdTextVersion)" />
     <XRayMember Include="X-Ray.Email"    Version="$(XRayEmailVersion)" />
     <XRayMember Include="X-Ray.Ics"      Version="$(XRayIcsVersion)" />
     <XRayMember Include="X-Ray.Cgm"      Version="$(XRayCgmVersion)" />
+    <XRayMember Include="X-Ray.Visio"    Version="$(XRayVisioVersion)" />
+    <XRayMember Include="X-Ray.Publisher" Version="$(XRayPublisherVersion)" />
+    <XRayMember Include="X-Ray.3D"       Version="$(XRay3DVersion)" />
+    <XRayMember Include="X-Ray.Cab"      Version="$(XRayCabVersion)" />
     <XRayMember Include="X-Ray.PS"       Version="$(XRayPSVersion)" />
     <XRayMember Include="X-Ray.PS.Skia"  Version="$(XRayPSSkiaVersion)" />
     <XRayMember Include="X-Ray.OneNote"  Version="$(XRayOneNoteVersion)" />

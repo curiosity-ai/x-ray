@@ -29,10 +29,15 @@ A call that completes with a token returns the same result it returns without on
 |---|---|---|---|
 | X-Ray.Content | `Extractor.Extract`, `ExtractAsync` | Not applicable: the result is a document model | [Cancellation](/content/cancellation) |
 | X-Ray.Office | `OfficeDocument.Open`, `Extract`, `Layout`, `PdfRenderer`, `RasterRenderer`, `SheetHtmlWriter`, the markup writers | PDF, raster pages and sheet HTML | [Cancellation and limits](/office/cancellation-and-limits) |
+| X-Ray.Pdf | `OpenAsync`, `SaveAsync`; drawing and reading through `RenderOptions` and `ContentOptions` | PDF and page images | [Limits and cancellation](/pdf/) |
 | X-Ray.Psd | `Load`, `LoadAsync`, `ExtractText`, `Render`, `RenderBands`, the encoders | PNG, JPEG, thumbnail, and bands | [Streams, cancellation and large files](/psd/streams-and-cancellation) |
 | X-Ray.Email | Every load, save, convert, render and copy | MSG, EML, HTML preview, attachments | [Streams, cancellation and limits](/email/streams-and-cancellation) |
 | X-Ray.Ics | Every load, expand, render and save | `Save`, `ToHtml`, `WriteTo` | [Writing, limits and cancellation](/ics/writing-and-limits) |
 | X-Ray.Cgm | `CgmDocument.Load`, `LoadAsync`, `ToSvg`, `WriteSvg` | SVG | [Content, limits and cancellation](/cgm/content-and-limits) |
+| X-Ray.Visio | `VisioDocument.Load`, `LoadAsync`, `ToSvg`, `WriteSvg`, `ToPdf`, `WritePdf` | SVG and PDF | [Limits](/visio/) |
+| X-Ray.Publisher | `PublisherDocument.Load`, `LoadAsync`, `GetText`, `ToSvg`, `WriteSvg`, `ToPdf`, `WritePdf` | SVG and PDF | [Limits](/publisher/) |
+| X-Ray.3D | `LoadOptions.Cancellation` for every load and conversion | Not applicable: conversions return bytes | [Limits](/3d/) |
+| X-Ray.Cab | `CabArchive.Open`, `CabEntry.Open` | Each file is a stream | [Limits](/cab/) |
 | X-Ray.PS | Every load and conversion | PDF, PNG and per-page images, EPS | [Limits, recovery and cancellation](/ps/limits-and-recovery) |
 | X-Ray.OneNote | `Document.Load`, `Save`, `HtmlWriter`, `NotebookToc.Load` | PDF and HTML | [Cancellation, errors and limits](/onenote/limits) |
 

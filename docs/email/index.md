@@ -9,7 +9,7 @@ tags: [email, msg, eml, cfb]
 
 X-Ray.Email reads, creates and edits Outlook `.msg` files and EML (MIME) messages, converts
 between the two, and reads and writes the Compound File Binary (CFB) containers MSG files are
-stored in. It renders a message as a self-contained HTML preview, picks the best body whichever
+stored in. It opens Outlook data files (PST, OST) and mailboxes (mbox) as archives of messages. It renders a message as a self-contained HTML preview, picks the best body whichever
 one a message stores, and lists attachments as files. The package has no dependencies outside the
 .NET base class library and needs no Outlook installation.
 
@@ -93,6 +93,9 @@ foreach (var attachment in message.GetAttachmentsFlattened(new AttachmentFlatten
 ::: card {variant="grid" icon="clip" title="Attachments" link="/email/attachments"}
 `GetAttachmentsFlattened`, safe names, embedded messages, depth.
 :::
+::: card {variant="grid" icon="folder-open" title="Mail archives" link="/email/archives"}
+`PstArchive` and `MboxArchive`: the messages of a `.pst`, `.ost` or `.mbox` as files.
+:::
 ::: card {variant="grid" icon="hourglass-end" title="Streams, cancellation and limits" link="/email/streams-and-cancellation"}
 Reading and writing without whole-file buffers, tokens, errors, and what is not supported.
 :::
@@ -102,8 +105,8 @@ Reading and writing without whole-file buffers, tokens, errors, and what is not 
 
 [X-Ray.Content](/content/) extracts the text, headers and attachment list of EML, MSG and PST
 files for search. Use X-Ray.Email when you need the message as an object: to edit it, to write
-MSG or EML, to read MAPI properties, to render a preview, or to store attachments as files.
-X-Ray.Email does not read PST or OST mailboxes.
+MSG or EML, to read MAPI properties, to render a preview, to store attachments as files, or to take the
+messages out of a PST, OST or mbox one by one.
 
 ## License
 

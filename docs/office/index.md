@@ -23,10 +23,11 @@ or COM interop.
 | Word processing | `docx docm dotx dotm`, `doc dot`, `rtf`, `odt ott fodt`, `sxw stw` |
 | Spreadsheets | `xlsx xlsm xltx xltm xlsb`, `xls xlt`, `ods ots fods`, `csv`, `sxc stc` |
 | Presentations | `pptx pptm potx potm ppsx ppsm`, `ppt pot pps`, `odp otp fodp`, `sxi sti` |
+| Drawings | `odg otg fodg`, opened as a presentation with one slide for each page |
 
 The format is always identified from the file's content, not its extension. Macro-enabled
 files are read as data: the package reports that macros are present and never runs them.
-Draw, Math and Base documents, and writing any office format, are out of scope.
+Other Draw formats, Math and Base documents, and writing any office format, are out of scope.
 
 ## Install
 
@@ -91,6 +92,28 @@ SpreadsheetPages sheets = (SpreadsheetPages)((IPaginatedDocument)book).Layout();
 SheetHtmlWriter.Write(sheets, File.Create("report.html"));
 ```
 
+For a preview in a browser, leave out the data only a spreadsheet program reads and have the charts, pictures and
+sparklines drawn. The writer hands you each drawing as a page of its size, and writes an `<img>` with the `src` you
+return:
+
+```csharp
+var raster = new RasterRenderer(new RasterRenderOptions { Dpi = 144, Background = Colour.Transparent });
+
+SheetHtmlWriter.Write(sheets, output, new SheetHtmlOptions
+{
+    Navigation      = SheetHtmlNavigation.Tabs,
+    WriteImportData = false,
+    ShowGridLines   = true,
+    FillWindow      = true,   // the sheet scrolls inside the frame, under its tabs
+    DrawingSource   = drawing =>
+    {
+        using var png = new MemoryStream();
+        raster.RenderToPng(drawing, png);
+        return "data:image/png;base64," + Convert.ToBase64String(png.ToArray());
+    },
+});
+```
+
 To check what a file is without reading it, `Identify` reads only the container header:
 
 ```csharp
@@ -99,6 +122,15 @@ using XRay.Office.Core.Formats;
 
 FormatIdentification format = OfficeDocument.Identify("unknown.bin");
 Console.WriteLine(format.IsEncrypted);
+```
+
+## Fonts of your own
+
+Documents are laid out with the fonts installed on the machine and the ones the package brings. To add a folder of
+fonts that are not installed, name it once when the application starts:
+
+```csharp
+SystemFontIndex.AdditionalDirectories = ["/opt/my-app/fonts"];
 ```
 
 ## More in this section

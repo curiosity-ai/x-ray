@@ -7,7 +7,7 @@
 
 X-Ray is a family of pure C# NuGet packages for .NET 11, from Curiosity GmbH, for working with
 documents: extracting their content for search and LLMs, rendering them to PDF and images, and
-reading specific file types (Photoshop, Outlook email, iCalendar, CGM, PostScript/XPS, OneNote) in depth. No
+reading specific file types (Photoshop, Outlook email, iCalendar, CGM, Visio, Publisher, CAD, PostScript/XPS, OneNote) in depth. No
 office suite or other application has to be installed. The core of each package is managed
 code; where a native library is needed (SkiaSharp, HarfBuzz, PDFium), it sits in an optional
 package or behind an opt-in option.
@@ -24,13 +24,18 @@ The packages themselves live in the repositories below.
 |---|---|---|---|
 | [`X-Ray`](https://www.nuget.org/packages/X-Ray/) | The umbrella. No code; installs every package below. | [x-ray](https://github.com/curiosity-ai/x-ray) (this one) | covers its members |
 | [`X-Ray.Content`](https://www.nuget.org/packages/X-Ray.Content/) | Content extraction for search and LLM use: text, Markdown, HTML, JSON, metadata, tables and images from 90+ formats. A C# port of the Rust xberg engine. | [x-ray-content](https://github.com/curiosity-ai/x-ray-content) | MIT AND Apache-2.0 |
-| [`X-Ray.Office`](https://www.nuget.org/packages/X-Ray.Office/) | Reads Word, Excel and PowerPoint documents (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf and more) and renders them to PDF and images. A C# port of LibreOffice's readers and layout. | [x-ray-office](https://github.com/curiosity-ai/x-ray-office) | MPL-2.0 |
+| [`X-Ray.Office`](https://www.nuget.org/packages/X-Ray.Office/) | Reads Word, Excel and PowerPoint documents (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, odg, rtf and more) and renders them to PDF and images. A C# port of LibreOffice's readers and layout. | [x-ray-office](https://github.com/curiosity-ai/x-ray-office) | MPL-2.0 |
+| [`X-Ray.Pdf`](https://www.nuget.org/packages/X-Ray.Pdf/) | PDF: text, drawing pages, editing, forms, signatures, encryption, and writing, searchable scans included. No native code. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT AND BSD-3-Clause AND Apache-2.0 AND OFL-1.1 AND IJG |
 | [`X-Ray.Psd`](https://www.nuget.org/packages/X-Ray.Psd/) | Photoshop PSD/PSB: layer tree, compositing to PNG/JPEG, text extraction. No dependencies. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
 | [`X-Ray.Psd.Skia`](https://www.nuget.org/packages/X-Ray.Psd.Skia/) | SkiaSharp interop for X-Ray.Psd. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
 | [`X-Ray.Psd.Text`](https://www.nuget.org/packages/X-Ray.Psd.Text/) | Re-renders PSD type layers from their text (SkiaSharp, HarfBuzz). | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
-| [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML and Compound File Binary: read, create, convert, HTML preview, attachments as files. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
+| [`X-Ray.Email`](https://www.nuget.org/packages/X-Ray.Email/) | Outlook MSG, EML, PST, OST and mbox, and Compound File Binary: read, create, convert, HTML preview, attachments as files. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
 | [`X-Ray.Ics`](https://www.nuget.org/packages/X-Ray.Ics/) | iCalendar and vCalendar 1.0: reader, typed events, recurrence expansion, extraction to HTML, text and Markdown, writer. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
 | [`X-Ray.Cgm`](https://www.nuget.org/packages/X-Ray.Cgm/) | Computer Graphics Metafiles (CGM, WebCGM): conversion to SVG, text, layers and hotspots. No dependencies. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
+| [`X-Ray.Visio`](https://www.nuget.org/packages/X-Ray.Visio/) | Visio drawings (`.vsd` from Visio 5, `.vsdx`, `.vdx`, stencils and templates): every page to SVG and PDF, text, shapes and shape data. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT AND MPL-2.0 |
+| [`X-Ray.Publisher`](https://www.nuget.org/packages/X-Ray.Publisher/) | Microsoft Publisher files (`.pub`, 97 and later): every page to SVG and PDF, text in reading order, pictures. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others/tree/main/XRay.Publisher) |
+| [`X-Ray.3D`](https://www.nuget.org/packages/X-Ray.3D/) | 3D and CAD files (STEP, IFC, DXF, DGN, glTF, STL, FBX, SolidWorks and more): metadata, conversion to GLB, drawings to SVG. No dependencies. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
+| [`X-Ray.Cab`](https://www.nuget.org/packages/X-Ray.Cab/) | Microsoft Cabinet files (`.cab`, `.onepkg`): lists the files and unpacks them as streams. No dependencies. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT AND Apache-2.0 |
 | [`X-Ray.PS`](https://www.nuget.org/packages/X-Ray.PS/) | PostScript, EPS and XPS: reading and conversion to PDF and images. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT AND BSD-2-Clause (JPEG XR decoder) AND OFL-1.1 (bundled fonts) |
 | [`X-Ray.PS.Skia`](https://www.nuget.org/packages/X-Ray.PS.Skia/) | Optional SkiaSharp raster writer for X-Ray.PS (anti-aliased output, XPS opacity masks). | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
 | [`X-Ray.OneNote`](https://www.nuget.org/packages/X-Ray.OneNote/) | OneNote `.one`: pages, text, images, tables, export to PDF and HTML. | [x-ray-others](https://github.com/curiosity-ai/x-ray-others) | MIT |
@@ -65,7 +70,7 @@ requirements and which packages bring native code.
 curiosity-ai/x-ray             umbrella package, docs site, shared notes and skills
 curiosity-ai/x-ray-content     X-Ray.Content            (C# under dotnet/, Rust upstream in vendor/xberg/)
 curiosity-ai/x-ray-office      X-Ray.Office[.*]         (C# under dotnet/, inside a LibreOffice tree)
-curiosity-ai/x-ray-others      X-Ray.Psd[.Skia|.Text], X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.PS[.Skia], X-Ray.OneNote
+curiosity-ai/x-ray-others      X-Ray.Pdf, X-Ray.Psd[.Skia|.Text], X-Ray.Email, X-Ray.Ics, X-Ray.Cgm, X-Ray.Visio, X-Ray.Publisher, X-Ray.3D, X-Ray.Cab, X-Ray.PS[.Skia], X-Ray.OneNote
 curiosity-ai/test_documents    the shared fixture corpus, a git submodule of the repositories above
 ```
 

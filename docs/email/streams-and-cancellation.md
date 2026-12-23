@@ -1,7 +1,7 @@
 ---
 label: Streams, cancellation and limits
 icon: hourglass-end
-order: 5
+order: 6
 tags: [email, streams, cancellation]
 ---
 
@@ -72,5 +72,5 @@ CFB tree walk keeps a visited set. A truncation and mutation test suite guards t
   carries, and the opaque part comes through as an attachment.
 - **TNEF**: `winmail.dat` is an attachment, not unpacked.
 - **Mail servers**: no IMAP, POP3 or SMTP.
-- **PST and OST mailboxes**. Use [X-Ray.Content](/content/) to extract text from a PST.
+- **Writing** PST, OST and mbox files. They are [read as archives](/email/archives), nothing more.
 - **OLE storage attachments** read as empty.

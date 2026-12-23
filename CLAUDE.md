@@ -16,15 +16,17 @@ Keep this file under 15 KB. Procedures belong in `.claude/skills/<name>/SKILL.md
 | `curiosity-ai/x-ray` | `/home/user/x-ray` | `X-Ray`, `X-Ray.DocumentExtraction` | This repo: umbrella package, the `Microsoft.Extensions.DocumentExtraction` provider, docs site, shared skills. |
 | `curiosity-ai/x-ray-content` | `/home/user/x-ray-content` | `X-Ray.Content` | Content extraction (text, Markdown, HTML, JSON, metadata, tables, images; 90+ formats). Native C# port of the Rust `xberg` engine; C# in `dotnet/`, Rust upstream verbatim in `vendor/xberg/`. |
 | `curiosity-ai/x-ray-office` | `/home/user/x-ray-office` | `X-Ray.Office`, `X-Ray.Office.*` | C# port of LibreOffice's Writer/Calc/Impress readers and layout, rendering doc/docx/xls/xlsx/ppt/pptx/odt/ods/odp/rtf to PDF and images. C# in `dotnet/`; the surrounding LibreOffice tree is reference only, never built. Formerly "Paperless". Default branch `master`. |
-| `curiosity-ai/x-ray-others` | `/home/user/x-ray-others` | `X-Ray.Psd` (+ `.Skia`, `.Text`), `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.PS` (+ `.Skia`), `X-Ray.OneNote` | Single-format packages, one top-level folder each, sharing one build skeleton. |
+| `curiosity-ai/x-ray-others` | `/home/user/x-ray-others` | `X-Ray.Pdf`, `X-Ray.Psd` (+ `.Skia`, `.Text`), `X-Ray.Email`, `X-Ray.Ics`, `X-Ray.Cgm`, `X-Ray.Visio`, `X-Ray.Publisher`, `X-Ray.3D`, `X-Ray.Cab`, `X-Ray.PS` (+ `.Skia`), `X-Ray.OneNote` | Single-format packages, one top-level folder each, sharing one build skeleton. |
 | `curiosity-ai/test_documents` | `/home/user/test_documents` | none | Shared fixture corpus: fork of `xberg-io/test_documents`, one folder per format, binaries in git. |
 
 What each `x-ray-others` package is:
 
+- `X-Ray.Pdf`: a PDF engine (reading, drawing, editing, forms, signatures, writing), no native code. Copied from the MIT-licensed
+  Broadside; its README names the commit. Fixtures in `test_documents/pdf/engine/`.
 - `X-Ray.Psd`: PSD/PSB reading, compositing, text extraction; no dependencies. `X-Ray.Psd.Skia`
   (SkiaSharp interop) and `X-Ray.Psd.Text` (type-layer re-rendering, SkiaSharp + HarfBuzz) are
   optional add-ons. Ported from the Patchy image editor.
-- `X-Ray.Email`: MSG/EML/CFB reading and writing, MSG to EML conversion, HTML preview, body
+- `X-Ray.Email`: MSG/EML/CFB reading and writing, PST/OST/mbox as archives, MSG to EML conversion, HTML preview, body
   fallbacks, attachments as files.
 - `X-Ray.Ics`: iCalendar (RFC 5545) and vCalendar 1.0: reader, typed model, recurrence expansion,
   extraction of an appointment to HTML, text and Markdown, writer. Written from the specifications,
@@ -32,6 +34,10 @@ What each `x-ray-others` package is:
 - `X-Ray.Cgm`: Computer Graphics Metafiles (ISO/IEC 8632, WebCGM), binary and clear text, to SVG; text and
   application structures (layers, hotspots, links). Written from the standard; no dependencies; MIT. Its fixtures
   are committed in x-ray-others, not in test_documents.
+- `X-Ray.Visio`: Visio (`.vsd` from 5, `.vsdx`, `.vdx`) to SVG and PDF through X-Ray.Pdf; `Vsd/` is ported from libvisio (MPL-2.0).
+- `X-Ray.Publisher`: Publisher (`.pub`) to SVG and PDF; from OfficeIMO (MIT), `Mspub/` from libmspub (MPL-2.0).
+- `X-Ray.3D` (namespace `XRay.ThreeD`): 3D and CAD files, DGN and DXF included, to GLB or SVG; own dataset.
+- `X-Ray.Cab`: Cabinet files, read only; from go-cabfile (Apache-2.0).
 - `X-Ray.PS`: PostScript/EPS/XPS reading, conversion to PDF and images, interpreter limits.
   `X-Ray.PS.Skia` (SkiaSharp) is the optional raster writer that reproduces the original's output.
 - `X-Ray.OneNote`: OneNote `.one` reading, text, PDF and HTML export, best-effort notebook table of
@@ -121,7 +127,7 @@ ProjectReferences.
 - `IncludeBuildOutput=false` (no empty `XRay.dll`), `NU5128` suppressed (it is the warning for a
   package with dependencies and no `lib/`, which is what a metapackage is),
   `SuppressDependenciesWhenPacking=false` (the dependencies are the payload).
-- Its licence expression covers what it installs: `MIT AND BSD-2-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1` (no `Bitstream-Vera`: nuget.org rejects it, so the DejaVu and DjVu fonts' licence is documented in the packages instead). Update it if
+- Its licence expression covers what it installs: `MIT AND BSD-2-Clause AND BSD-3-Clause AND Apache-2.0 AND MPL-2.0 AND OFL-1.1 AND IJG` (no `Bitstream-Vera`: nuget.org rejects it, so the DejaVu and DjVu fonts' licence is documented in the packages instead). Update it if
   a member with a new licence joins.
 - List a member's facade or root package (`X-Ray.Office`, which brings `X-Ray.Office.*`), plus
   optional add-ons a consumer would otherwise have to know about (`X-Ray.Psd.Skia`).
@@ -156,8 +162,8 @@ Built with **Neko** (a .NET global tool, `dotnet tool update --global Neko`; the
   `curiosity-ai.github.io/x-ray/`; Neko writes `url`'s host to `CNAME`. The DNS record
   (`xray.curiosity.ai` CNAME `curiosity-ai.github.io`) and GitHub Pages on `gh-pages` are set
   up outside the repository.
-- Sections: `getting-started/`, one folder per package (`content/`, `office/`, `psd/`, `email/`,
-  `ics/`, `cgm/`, `ps/`, `onenote/`), `contributing/`. Each folder has `index.yml` (label, icon, order) and
+- Sections: `getting-started/`, one folder per package (`content/`, `office/`, `pdf/`, `psd/`, `email/`,
+  `ics/`, `cgm/`, `visio/`, `publisher/`, `3d/`, `cab/`, `ps/`, `onenote/`), `contributing/`. Each folder has `index.yml` (label, icon, order) and
   `index.md`.
 - Build: `./build.sh` or `build.bat` (`neko build -i docs -o .build`). Check links with
   `Neko check-links -i docs` before committing; it must report no broken links.

@@ -7,7 +7,7 @@ layout: default
 
 [!hero
     title="X-Ray"
-    subtitle="Pure C# NuGet packages for .NET 11: extract content from documents for search and LLMs, render office documents to PDF and images, and read Photoshop, email, iCalendar, CGM, PostScript/XPS and OneNote files, without installing an office suite or any other application."
+    subtitle="Pure C# NuGet packages for .NET 11: extract content from documents for search and LLMs, render office documents to PDF and images, and read Photoshop, email, iCalendar, CGM, Visio, Publisher, CAD, PostScript/XPS and OneNote files, without installing an office suite or any other application."
     badge-text="X-Ray on NuGet"
     badge-link="https://www.nuget.org/packages/X-Ray/"
     cta1-text="Get started"
@@ -46,7 +46,11 @@ Text, Markdown, HTML, Djot and JSON from 90+ formats: Office, PDF, HTML, email, 
 :::
 
 ::: card {variant="grid" icon="file-word" title="X-Ray.Office" link="/office/"}
-Reads Word, Excel and PowerPoint documents, modern and legacy (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, rtf) and renders them to PDF and images with LibreOffice's layout rules.
+Reads Word, Excel and PowerPoint documents, modern and legacy (docx, xlsx, pptx, doc, xls, ppt, odt, ods, odp, odg, rtf) and renders them to PDF and images with LibreOffice's layout rules.
+:::
+
+::: card {variant="grid" icon="file-pdf" title="X-Ray.Pdf" link="/pdf/"}
+PDF files: text, page images, editing, forms, signatures and encryption, and writing new files, scans with a searchable text layer included. No native code.
 :::
 
 ::: card {variant="grid" icon="file-psd" title="X-Ray.Psd" link="/psd/"}
@@ -54,7 +58,7 @@ Photoshop PSD and PSB: the layer tree, compositing to PNG or JPEG, and all text.
 :::
 
 ::: card {variant="grid" icon="envelope" title="X-Ray.Email" link="/email/"}
-Outlook `.msg`, `.eml` and Compound File Binary containers: read, create, edit and convert between MSG and EML, with an HTML preview and attachments as files.
+Outlook `.msg`, `.eml`, `.pst`, `.ost` and mbox files, and Compound File Binary containers: read, create, edit and convert between MSG and EML, with an HTML preview and attachments as files.
 :::
 
 ::: card {variant="grid" icon="calendar" title="X-Ray.Ics" link="/ics/"}
@@ -63,6 +67,21 @@ iCalendar and vCalendar files: events, to-dos, time zones, recurrence expansion,
 
 ::: card {variant="grid" icon="vector-square" title="X-Ray.Cgm" link="/cgm/"}
 Computer Graphics Metafiles, the drawings of S1000D, ATA and WebCGM publications: conversion to SVG, and their text, layers and hotspots.
+:::
+
+::: card {variant="grid" icon="diagram-project" title="X-Ray.Visio" link="/visio/"}
+Visio drawings, from Visio 5 to today: every page to SVG and PDF, and the text, shapes, shape data and connections.
+:::
+::: card {variant="grid" icon="newspaper" title="X-Ray.Publisher" link="/publisher/"}
+Publisher files, from 97 to today: every page to SVG and PDF, the text in reading order and the pictures.
+:::
+
+::: card {variant="grid" icon="cube" title="X-Ray.3D" link="/3d/"}
+3D models and CAD drawings, from STEP and IFC to DXF and DGN: metadata, conversion to GLB for a browser, and drawings to SVG.
+:::
+
+::: card {variant="grid" icon="box" title="X-Ray.Cab" link="/cab/"}
+Microsoft Cabinet files and OneNote packages: list the files and read each one as a stream.
 :::
 
 ::: card {variant="grid" icon="file-eps" title="X-Ray.PS" link="/ps/"}
@@ -87,7 +106,7 @@ A provider for the Microsoft document extraction abstraction (`DocumentExtractio
 |---|---|---|
 | [X-Ray.Content](/content/) | "What does this document say?" | Text and markup, metadata, tables, an element tree |
 | [X-Ray.Office](/office/) | "What does this document look like?" | PDF pages and raster images |
-| [X-Ray.Psd](/psd/), [X-Ray.Email](/email/), [X-Ray.Ics](/ics/), [X-Ray.Cgm](/cgm/), [X-Ray.PS](/ps/), [X-Ray.OneNote](/onenote/) | "Give me the object model of this one format." | A typed document model, plus rendering or conversion where the format has one |
+| [X-Ray.Pdf](/pdf/), [X-Ray.Psd](/psd/), [X-Ray.Email](/email/), [X-Ray.Ics](/ics/), [X-Ray.Cgm](/cgm/), [X-Ray.Visio](/visio/), [X-Ray.Publisher](/publisher/), [X-Ray.3D](/3d/), [X-Ray.Cab](/cab/), [X-Ray.PS](/ps/), [X-Ray.OneNote](/onenote/) | "Give me the object model of this one format." | A typed document model, plus rendering or conversion where the format has one |
 
 X-Ray.Content is the broad one: it covers many formats at the level a search index or a
 language model needs. The format packages go deep on one family of files each, with a full
